@@ -2,6 +2,8 @@
 
 There are [https://mediawiki.org/wiki/Help:Tracking_categories tracking categories] to show the overall results for modules that has tests, but also categories for modules that should have tests. The tracking categories are listed on “Special:TrackingCategories” at each of the projects using the extension.
 
+Tracking categories are done in [https://github.com/jeblad/Pickle/tree/master/includes/Category Github: jeblad/Pickle/includes/Category].
+
 == Categories ==
 
 The actual categories used initially are (keys are message keys, values are category names)
