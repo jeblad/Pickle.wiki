@@ -1,1 +1,1 @@
-- [testing](TESTING.md)
+- [testing](../TESTING.md)
