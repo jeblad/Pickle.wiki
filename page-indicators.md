@@ -1,1 +1,1 @@
-- [testing](../tree/master/TESTING.md)
+- [fail-ltr](../tree/master/modules/images/ext.pickle.indicator.icon/minified/fail-ltr.svg)
