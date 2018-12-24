@@ -8,4 +8,4 @@ The mechanism for filtering out modules with public methods, and only marking th
 
 == Symbols ==
 
-<div style="float: right;"><img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/fail-ltr.svg" height="96" width="96"></div> The icon for failed state is a cross mark within a circle. A cross mark is typically used for something negative and dismissable. The rim of the circle can be styled, and will typically be colored red with a tint matching the skin.
+<div style="float: right;"><img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/fail-ltr.svg" height="96" width="96" /></div> The icon for failed state is a cross mark within a circle. A cross mark is typically used for something negative and dismissable. The rim of the circle can be styled, and will typically be colored red with a tint matching the skin.
