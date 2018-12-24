@@ -8,11 +8,11 @@ The mechanism for filtering out modules with public methods, and only marking th
 
 == Symbols ==
 
-;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/fail-ltr.svg" height="96" width="96" /> Failed
+;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/fail-ltr.svg" height="64" width="64" /> Failed
 : The icon for failed state is a cross mark within a circle. A cross mark is typically used for something negative and dismissable. The rim of the circle can be styled, and will typically be colored red with a tint matching the skin.
 
-;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/unknown-ltr.svg" height="96" width="96" /> Unknown
+;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/unknown-ltr.svg" height="64" width="64" /> Unknown
 : The icon for unknown …
 
-;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/good-ltr.svg" height="96" width="96" /> Passed
+;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/good-ltr.svg" height="64" width="64" /> Passed
 : The icon for good …
