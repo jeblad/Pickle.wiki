@@ -2,7 +2,6 @@
 
 Test reports that are detected as [https://en.wikipedia.org/wiki/Test_Anything_Protocol Test Anything Protocol] (TAP) will be analyzed and transformed into the short tokens used by the extension. The initial subsystem will handle TAP version 13 and some previous versions. If the text fails to be interpreted as a valid TAP report the text will not be processed but used ''as is''. A valid report does not imply that the report is actually parsed correctly, but that some markers exists.
 
-
 Parsing Test anything protocol are done in [https://github.com/jeblad/Pickle/tree/master/includes/TAP Github: jeblad/Pickle/includes/TAP].
 
 == Core concept ==
@@ -40,7 +39,6 @@ The tests that fail will force a full report at the actual level.
     ok
     # it 2 - all ok
     # description 3 - all ok
-
 
 == Variation ==
 
