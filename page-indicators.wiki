@@ -2,6 +2,8 @@
 
 There are [https://mediawiki.org/wiki/Help:Page_status_indicators page status indicators] to show the overall results for modules that have tests, but also status indicators for modules that should have tests. Page indicators have an initial icon, which is colored after the result, and a string. The coloring should follow the usual ''red'' – ''yellow'' – ''green'' color scheme for tests, and preferably by styling. The string should also say what the page indicator is about, that is “Pickle”, and the final state it is in, that is ''failed'' – ''pending'' – ''pass''. There can also be other states.
 
+Page indicators are done in [https://github.com/jeblad/Pickle/tree/master/includes/Indicator Github: jeblad/Pickle/includes/Indicator].
+
 It is important that the state is conveyed both as a symbol with a color cue and as a string with a description. ([https://www.w3.org/TR/WCAG20-TECHS/G14.html W3C – Techniques for WCAG 2.0: G14: Ensuring that information conveyed by color differences is also available in text]) The coloring of the symbol should only be used as a speed cue, not as the only source of information about the state. This is not merely because of usability concerns, it is also to give very clear and very strong signals to those using the module.
 
 The mechanism for filtering out modules with public methods, and only marking those, is delayed for now.
@@ -10,20 +12,20 @@ The mechanism for filtering out modules with public methods, and only marking th
 
 The actual symbol and styling has only been through a very rudimentary design process. It is probably obvious that it should employ the colors used by other such testing frameworks, thereby the red, yellow, and green. It should probably also use a variation over the help-link already in use, thereby the encircled symbol. It is not a predicate (help link), it is an interjection (pickle link), and as such we shift from a question mark and to an exclamation mark or something similar.
 
-The coloring for some of the symbols are somewhat heavy, and could be adjusted. All are available on Commons in [https://commons.wikimedia.org/wiki/Category:Spec c:Category: Spec], and it would be interesting if someone would create alternate designs. The whole link can be styled, so other schemes can be discussed too. Coloring behind the whole link was tested, but found to create to much visual distraction.
+The coloring for some symbols are somewhat heavy, and could be adjusted. All are available on Commons in [https://commons.wikimedia.org/wiki/Category:Spec c:Category: Spec], and it would be interesting if someone would create alternate designs. The whole link can be styled, so other schemes can be discussed too. Coloring behind the whole link was tested, but found to create to much visual distraction.
 
 ;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/fail-ltr.svg" height="64" width="64" /> Failed
 : The icon for failed state is a cross mark within a circle. A cross mark is typically used for something negative and dismissed. The rim of the circle can be styled, and will typically be colored red with a tint matching the skin.
 
 ;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/unknown-ltr.svg" height="64" width="64" /> Unknown
-: The icon for unknown state is a tripple dot mark within a circle. A trippel dot mark (or hellip) is typically used for something non-conclusive and unknown. The rim of the circle can be styled, and will typically be colored yellow with a tint matching the skin.
+: The icon for unknown state is a triple dot mark within a circle. A triple dot mark (or hellip) is typically used for something non-conclusive and unknown. The rim of the circle can be styled, and will typically be colored yellow with a tint matching the skin.
 
 ;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/good-ltr.svg" height="64" width="64" /> Passed
 : The icon for passed state is a check mark within a circle. A check mark is typically used for something positive and accepted. The rim of the circle can be styled, and will typically be colored yellow with a tint matching the skin.
 
 == Strings ==
 
-To make it possible for even color blind people to use the interface, and also for those that has no clear understanding of what the coloring means, a string is used both for stating the link in fact goes to the Pickle page and the final state of the pickles. This dual purpose might create a problem for translators.
+To make it possible for even color blind people to use the interface, and also for those that has no clear understanding of what the coloring means, a string is used both for stating the link in fact goes to the Pickle page and the final state of the pickles. This dual-purpose might create a problem for translators.
 
 The string will express the overall state for the pickles, not the individual ones. Even if there are 100 “passed” results, if there are one “pending” the overall result will be enforced to “pending”. Likewise for a “failed” result. That means there will be no plural variable, as it is the overall state that is conveyed in the string.
 
