@@ -1,0 +1,12 @@
+= Page indicators =
+
+There are [https://mediawiki.org/wiki/Help:Page_status_indicators page status indicators] to show the overall results for modules that have tests, but also status indicators for modules that should have tests. Page indicators have an initial icon, which is colored after the result, and a string. The coloring should follow the usual ''red'' – ''yellow'' – ''green'' color scheme for tests, and preferably by styling. The string should also say what the page indicator is about, that is “Pickle”, and the final state it is in, that is ''failed'' – ''pending'' – ''pass''. There can also be other states.
+
+It is important that the state is conveyed both as a symbol with a color cue and as a string with a description. ([https://www.w3.org/TR/WCAG20-TECHS/G14.html W3C – Techniques for WCAG 2.0: G14: Ensuring that information conveyed by color differences is also available in text]) The coloring of the symbol should only be used as a speed cue, not as the only source of information about the state. This is not merely because of usability concerns, it is also to give very clear and very strong signals to those using the module.
+
+The mechanism for filtering out modules with public methods, and only marking those, is delayed for now.
+
+== Symbols ==
+
+<img style="float: right;" src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/fail-ltr.svg" height="48" width="48">
+The icon for failed state is a cross mark within a circle. A cross mark is typically used for something negative and dismissable. The rim of the circle can be styled, and will typically be colored red with a tint matching the skin.
