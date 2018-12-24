@@ -5,13 +5,13 @@ There are [https://mediawiki.org/wiki/Help:Tracking_categories tracking categori
 == Categories ==
 
 The actual categories used initially are (keys are message keys, values are category names)
-	{
-		"pickle-tracking-category-good": "Modules with good tests",
-		"pickle-tracking-category-pending": "Modules with pending tests",
-		"pickle-tracking-category-failing": "Modules with failing tests",
-		"pickle-tracking-category-missing": "Modules with missing tests",
-		"pickle-tracking-category-unknown": "Modules with unknown tests"
-	}
+    {
+        "pickle-tracking-category-good": "Modules with good tests",
+        "pickle-tracking-category-pending": "Modules with pending tests",
+        "pickle-tracking-category-failing": "Modules with failing tests",
+        "pickle-tracking-category-missing": "Modules with missing tests",
+        "pickle-tracking-category-unknown": "Modules with unknown tests"
+    }
 
 Those are not final and will be changed according to added rules.
 
