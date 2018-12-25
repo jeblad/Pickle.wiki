@@ -1,12 +1,14 @@
 = Dataflow =
 
-The software is organized as an extension to Mediawiki. During initializing of a page it will try to figure out if the page is a Lua module, and if so if it is a normal library or a test. If is is a normal library it will automatically run the tests, extract the result and show it through page indicators, add tracking categories and possibly log the result. If it is tests it will do nearly the same. The actions are triggered from <code>Pickle\Hooks::onContentAlterParserOutput()</code> ([https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php Github:jeblad/Pickle/includes/Hooks.php]). During editing tests can be run from the edit page, but only if either the lib or the test are saved. In the current version it is not possible to do interactive testing when both lib and test is in an unsaved state. This could although be implemented.
+The software is organized as an extension to Mediawiki. During initializing of a page it will try to figure out if the page is a Lua module, and if so if it is a normal library or a test. If is is a normal library it will automatically run the tests, extract the result and show it through page indicators, add tracking categories and possibly log the result. If it is tests it will do nearly the same. The actions are triggered from <code>Pickle\Hooks::onContentAlterParserOutput()</code> ([https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php Hooks.php]). During editing tests can be run from the edit page, but only if either the lib or the test are saved. In the current version it is not possible to do interactive testing when both lib and test is in an unsaved state. This could although be implemented.
 
-On each test page a small template with <code>&#123;&#123;#invoke:pickle|tap&#125;&#125;</code> (can be slightly different) will be evaluated during rendering. Actual call can be configured in [https://github.com/jeblad/Pickle/blob/master/i18n/en.json Github:jeblad/Pickle/en.json], message ''pickle-testspec-invoke''. This is then used for an automatic call, and the outcome will be parsed according to the configuration. Most of this goes on in <code>Pickle\Hooks::onContentAlterParserOutput()</code> ([https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php Github:jeblad/Pickle/includes/Hooks.php]) or is called from this hook handler.
+On each test page a small template with <code>&#123;&#123;#invoke:pickle|tap&#125;&#125;</code> (can be slightly different) will be evaluated during rendering. Actual call can be configured in [https://github.com/jeblad/Pickle/blob/master/i18n/en.json en.json], message ''pickle-testspec-invoke''. This is then used for an automatic call, and the outcome will be parsed according to the configuration. Most of this goes on in <code>Pickle\Hooks::onContentAlterParserOutput()</code> ([https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php Hooks.php]) or is called from this hook handler.
 
-As rerendering can be triggered by unrelated edits all logging is done by a system user, the [https://github.com/jeblad/Pickle/blob/master/includes/Observer/ Github:jeblad/Pickle/includes/Observer]. Actual user can be configured in [https://github.com/jeblad/Pickle/blob/master/extension.json Github:jeblad/Pickle/extension.json], entry ''ObserverID''. In some cases it is possible to identify a likely user, that is a user editing either tester or testee within a few minutes, but the editing could be unrelated to an observed failure due to changes in included libraries. Code for identifying the editing user has not been made, as it is assumed that identifying wrong user would create to much on-wiki discussion and blame-game.
+As rerendering can be triggered by unrelated edits all logging is done by a system user, the [https://github.com/jeblad/Pickle/blob/master/includes/Observer/ Observer]. Actual user can be configured in [https://github.com/jeblad/Pickle/blob/master/extension.json extension.json], entry ''ObserverID''. In some cases it is possible to identify a likely user, that is a user editing either tester or testee within a few minutes, but the editing could be unrelated to an observed failure due to changes in included libraries. Code for identifying the editing user has not been made, as it is assumed that identifying wrong user would create to much on-wiki discussion and blame-game.
 
 == Initial rendering ==
+
+The initial processing continues up to a point where it is clear whether the page is a test module. During this phase the page can be given additional items.
 
 === Hooks ===
 
@@ -22,16 +24,51 @@ Next up is an attempt to find a strategy for invoking the page. This makes it po
 
 InvokeSubpage should probably be renamed, it is not a strategy only for subpages but all pages. If necessary the strategy can be extended with additional tests. First strategy that accepts the page will be used, and further processing terminated.
 
-If the page is accepted, then it is checked to see if it is a valid subpage, that is a test page or a normal lib. It will then try to invoke the page, possibly squashing the page to get rid of noise if it is a [https://github.com/jeblad/Pickle/wiki/tap TAP report] ([https://github.com/jeblad/Pickle/blob/master/includes/TAP Github:jeblad/Pickle/includes/TAP]).
+If the page is accepted, then it is checked to see if it is a valid subpage, that is a test page or a normal lib. It will then try to invoke the page, possibly squashing the page to get rid of noise if it is a [https://github.com/jeblad/Pickle/wiki/tap TAP report] ([https://github.com/jeblad/Pickle/blob/master/includes/TAP TAP]).
 
 === ExtractStatus ===
 
-The status is then extracted ([https://github.com/jeblad/Pickle/blob/master/includes/ExtractStatus Github:jeblad/Pickle/includes/ExtractStatus]) from the end result. This will then be passed on to the hooks ''SpecTesterGadgets'' or ''SpecTesteeGadgets''. Bindings for the handlers for these hooks can be found in extension.json, under the section ''Hook''.
+The status is then extracted ([https://github.com/jeblad/Pickle/blob/master/includes/ExtractStatus ExtractStatus]) from the end result. This will then be passed on to the hooks ''SpecTesterGadgets'' or ''SpecTesteeGadgets''. Bindings for the handlers for these hooks can be found in extension.json, under the section ''Hook''.
 
-If the page is a tester page, then a help link ([https://github.com/jeblad/Pickle/blob/master/includes/Help Github:jeblad/Pickle/includes/Help]) will be inserted. This only wraps up the standardized help link.
+If the page is a tester page, then a help link ([https://github.com/jeblad/Pickle/blob/master/includes/Help Help]) will be inserted. This only wraps up the standardized help link.
 
 After the handlers are run  the initial processing will terminate.
 
 === Additional hooks ===
 
-Both the hooks ''SpecTesterGadgets'' and ''SpecTesteeGadgets'' has handlers that add the [https://github.com/jeblad/Pickle/wiki/page-indicators page indicators] ([https://github.com/jeblad/Pickle/blob/master/includes/Indicator Github:jeblad/Pickle/includes/Indicator]) for page status. In addition the hook for ''SpecTesteeGadgets'' has handlers for adding [https://github.com/jeblad/Pickle/wiki/tracking-categories tracking categories] ([https://github.com/jeblad/Pickle/blob/master/includes/Category Github:jeblad/Pickle/includes/Category]) and  [https://github.com/jeblad/Pickle/wiki/test-log test log] ([https://github.com/jeblad/Pickle/blob/master/includes/LogEntry Github:jeblad/Pickle/includes/LogEntry]).
+Both the hooks ''SpecTesterGadgets'' and ''SpecTesteeGadgets'' has handlers that add the [https://github.com/jeblad/Pickle/wiki/page-indicators page indicators] ([https://github.com/jeblad/Pickle/blob/master/includes/Indicator Indicator]) for page status. In addition the hook for ''SpecTesteeGadgets'' has handlers for adding [https://github.com/jeblad/Pickle/wiki/tracking-categories tracking categories] ([https://github.com/jeblad/Pickle/blob/master/includes/Category Category]) and  [https://github.com/jeblad/Pickle/wiki/test-log test log] ([https://github.com/jeblad/Pickle/blob/master/includes/LogEntry LogEntry]).
+
+== Extended processing ==
+
+When a page is detected as a test page, then it is processed to get its return status. This happen in several steps.
+
+=== LuaLibrary ===
+
+The tests are implemented as plain lua functions. These follows a spec-like layout, although with some variations. A very thin shim is called initially as <code>describe</code>, and this is used to bootstrap the rest of the system. This will as default try to set up the system to use the superpage as the initial test subject. This avoids some boilerplate code. The assumption is to use the outer <code>describe</code> in a single call, and then to use the return value from this as the returned table from the module. After the initial call the functions in this table can be used to access the various states and values.
+
+Without running <code>describe</code> the bootstrapped functions will not be available, which means they will not exist in the debug console. It is important to know this, as you will not have access to them from the console before this call, but it is also important because without this initial call it will not interfere with normal lua modules. It also means that the environment created inside the test will not leak out into other code. Unfortunately it als makes testing of the Pickle library itself a bit cumbersome.
+
+=== LuaLibPickle ===
+
+Initially some configuration needs to be passed from [https://github.com/jeblad/Pickle/blob/master/extension.json extension.json] into the Pickle library. This is done inside [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/LuaLibPickle.php LuaLibPickle.php].
+
+=== Pickle ===
+
+The access point for the library is [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/non-pure/Pickle.lua Pickle.lua]. This bootstraps the full harness through the call <code>describe</code>. After the call all of [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine engine] is available, and those parts will include other parts as necessary. In particular  [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua Adapt.lua], [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua Frame.lua], and [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Spy.lua Spy.lua] will be bootstrapped. Before this initial process is done no report will be available.
+
+=== Frame ===
+
+The functions <code>describe</code>, <code>context</code>, and <code>it</code> are test harness at various levels ([https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua Frame.lua]), that is functions with closures holding references to frames. The functions can take a table as a subject, strings that contains data for examples, and a function acting as the test fixture.
+
+An alternate interpretation is that the function (the fixture) is a representation of the world, and within this world a table (the subject) should be a valid instance when it is instantiated with the example data. For now we assume we are using [https://en.wikipedia.org/wiki/universal_quantifier universal quantifier] (∀x) as a paradigm, all tests in a set of test cases must hold, so any any interpretation that fails will trigger a return from the world. That is we assume the test to be an approximation to a [https://en.wikipedia.org/wiki/Tautology_(logic) tautology].
+
+Later on it might be interesting to add testing with [https://en.wikipedia.org/wiki/existential_quantification existential quantification] (∃x), that is ''some'' test in a set of test cases must hold.
+
+=== Adapt ===
+
+The functions <code>subject</code> and <code>expect</code> are assertions that tests conditions in different directions ([https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua Adapt.lua]), that is functions with closures holding references to adaptations. Each of them adjust the implicit or explicit argument, and then compare it to the other party. They are similar, but <code>describe</code> assume a table to be a subject, and thus push it on a stack of subjects. This makes <code>subject</code> the access point for the test ''subject'', and <code>expect</code> the access point for the test ''expectation''.
+
+An alternate interpretation is that this forms conditions that should be valid and true for the instance within the world. If it is not valid and true, then we have found a contradicting example and the instance can not be part of the given world.
+
+Tests depending on [https://en.wikipedia.org/wiki/existential_quantification existential quantification] (∃x) is a rather difficult topic, and whether such testing should be available, and whether it would be useful, is debatable.
+
