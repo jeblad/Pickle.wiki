@@ -1,0 +1,37 @@
+= Dataflow =
+
+The software is organized as an extension to Mediawiki. During initializing of a page it will try to figure out if the page is a Lua module, and if so if it is a normal library or a test. If is is a normal library it will automatically run the tests, extract the result and show it through page indicators, add tracking categories and possibly log the result. If it is tests it will do nearly the same. The actions are triggered from <code>Pickle\Hooks::onContentAlterParserOutput()</code> ([https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php Github:jeblad/Pickle/includes/Hooks.php]). During editing tests can be run from the edit page, but only if either the lib or the test are saved. In the current version it is not possible to do interactive testing when both lib and test is in an unsaved state. This could although be implemented.
+
+On each test page a small template with <code>&#123;&#123;#invoke:pickle|tap&#125;&#125;</code> (can be slightly different) will be evaluated during rendering. Actual call can be configured in [https://github.com/jeblad/Pickle/blob/master/i18n/en.json Github:jeblad/Pickle/en.json], message ''pickle-testspec-invoke''. This is then used for an automatic call, and the outcome will be parsed according to the configuration. Most of this goes on in <code>Pickle\Hooks::onContentAlterParserOutput()</code> ([https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php Github:jeblad/Pickle/includes/Hooks.php]) or is called from this hook handler.
+
+As rerendering can be triggered by unrelated edits all logging is done by a system user, the [https://github.com/jeblad/Pickle/blob/master/includes/Observer/ Github:jeblad/Pickle/includes/Observer]. Actual user can be configured in [https://github.com/jeblad/Pickle/blob/master/extension.json Github:jeblad/Pickle/extension.json], entry ''ObserverID''. In some cases it is possible to identify a likely user, that is a user editing either tester or testee within a few minutes, but the editing could be unrelated to an observed failure due to changes in included libraries. Code for identifying the editing user has not been made, as it is assumed that identifying wrong user would create to much on-wiki discussion and blame-game.
+
+== Initial rendering ==
+
+=== Hooks ===
+
+The page is first checked for correct content model. This initial filtering is on content model, not on namespace. Pages can be moved around, and namespaces are not a good indicator on how to handle a page. Wrong content model will lead to termination of further processing.
+
+Next the page is checked for exclusion, as some common pages are explicit excluded. These are found by preg patterns, that is they are regexes, and if the pattern is found in the page title then the page will be excluded. This is usually employed for exclusion of subpages. If a partial match is found then further processing will be terminated.
+
+The default exclusion set contains subpages for ''doc'', ''conf'', ''data'', ''i18n'', and ''l10n''. This set should probably be locally configured at each site, but then the actual impact would be higher.
+
+=== InvokeSubpage ===
+
+Next up is an attempt to find a strategy for invoking the page. This makes it possible to do more informed decisions whether the page can be called. Actual strategy can be configured in extension.json, entry ''InvokeSubpage''. If no strategy is found then further processing is terminated. At this point we have verified that the page is callable.
+
+InvokeSubpage should probably be renamed, it is not a strategy only for subpages but all pages. If necessary the strategy can be extended with additional tests. First strategy that accepts the page will be used, and further processing terminated.
+
+If the page is accepted, then it is checked to see if it is a valid subpage, that is a test page or a normal lib. It will then try to invoke the page, possibly squashing the page to get rid of noise if it is a [https://github.com/jeblad/Pickle/wiki/tap TAP report] ([https://github.com/jeblad/Pickle/blob/master/includes/TAP Github:jeblad/Pickle/includes/TAP]).
+
+=== ExtractStatus ===
+
+The status is then extracted ([https://github.com/jeblad/Pickle/blob/master/includes/ExtractStatus Github:jeblad/Pickle/includes/ExtractStatus]) from the end result. This will then be passed on to the hooks ''SpecTesterGadgets'' or ''SpecTesteeGadgets''. Bindings for the handlers for these hooks can be found in extension.json, under the section ''Hook''.
+
+If the page is a tester page, then a help link ([https://github.com/jeblad/Pickle/blob/master/includes/Help Github:jeblad/Pickle/includes/Help]) will be inserted. This only wraps up the standardized help link.
+
+After the handlers are run  the initial processing will terminate.
+
+=== Additional hooks ===
+
+Both the hooks ''SpecTesterGadgets'' and ''SpecTesteeGadgets'' has handlers that add the [https://github.com/jeblad/Pickle/wiki/page-indicators page indicators] ([https://github.com/jeblad/Pickle/blob/master/includes/Indicator Github:jeblad/Pickle/includes/Indicator]) for page status. In addition the hook for ''SpecTesteeGadgets'' has handlers for adding [https://github.com/jeblad/Pickle/wiki/tracking-categories tracking categories] ([https://github.com/jeblad/Pickle/blob/master/includes/Category Github:jeblad/Pickle/includes/Category]) and  [https://github.com/jeblad/Pickle/wiki/test-log test log] ([https://github.com/jeblad/Pickle/blob/master/includes/LogEntry Github:jeblad/Pickle/includes/LogEntry]).
