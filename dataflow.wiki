@@ -90,6 +90,10 @@ Spies can only be injected on provided code. That means code hidden away inside 
 
 ''NOTE'': Seems like the injection mechanism is lost, a merge gone wrong?
 
+== Final rendering ==
+
+The results will be used during automated processing and will also be provided to the end user. 
+
 === Reports and renderers ===
 
 Reports holds a trace of what goes on inside the fixtures, and the final outcome of each interpretation. The reports are rendered in a specific style, and can be one of ''vivid'', ''full'', or ''compact''. Compact is sufficient for creation of the indicator, and does not include the trace. Full is used as default, and includes the trace. Vivid is for the console and is strictly speaking not valid TAP.
@@ -99,5 +103,7 @@ Reports and renders are not stable and will be changed.
 === Translators ===
 
 The test results can be translated into other languages. To facilitate this the parsed examples are split into a reusable string and its arguments. The string can be used as a key for lookup in a table with translations, and the arguments can then be reinserted into the translated string. If the arguments can be adjusted to the new language it works quiite well, but for a lot of languages there are no way to translate the arguments properly.
+
+Translations are only provided as a help for the end users, the non-programmers, so they can get a grasp on why something is failing. The translations are not ment as a tool for the programmers, and it is not ment to be used in the tests. In particular, the translations are not used for automated processing.
 
 ''NOTE'': This is only rudimentarly implemented.
