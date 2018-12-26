@@ -64,6 +64,14 @@ An alternate interpretation is that the function (the fixture) is a representati
 
 Later on it might be interesting to add testing with [https://en.wikipedia.org/wiki/existential_quantification existential quantification] (∃x), that is ''some'' test in a set of test cases must hold.
 
+When <code>describe</code> returns it will return the unevaluated outer frame. It must be explicitly evaluated by calling <code>eval</code>. By using access functions it can be further manipulated, in particular reports according to the [https://en.wikipedia.org/wiki/Test_Anything_Protocol Test Anything Protocol] can be made. That report is used as the rendered result that is shown by the indicators and so forth. It can also be prodded by clicking the run button in the test console.
+
+=== Extractor ===
+
+An ''extractor'' is a mechanism to get the actual arguments out of the strings that are used as examples to a frame. There are several types of extractors for for various types of arguments([https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/extractor/ extractor]). The collection of all arguments for a single example is then provided for the fixture.
+
+''NOTE'': The remaining string from the example is collected as a key for identifying a translator, and also for reuse if a translator is missing.
+
 === Adapt ===
 
 The functions <code>subject</code> and <code>expect</code> are assertions that tests conditions in different directions ([https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua Adapt.lua]), that is functions with closures holding references to adaptations. Each of them adjust the implicit or explicit argument, and then compare it to the other party. They are similar, but <code>describe</code> assume a table to be a subject, and thus push it on a stack of subjects. This makes <code>subject</code> the access point for the test ''subject'', and <code>expect</code> the access point for the test ''expectation''.
@@ -72,3 +80,24 @@ An alternate interpretation is that this forms conditions that should be valid a
 
 Tests depending on [https://en.wikipedia.org/wiki/existential_quantification existential quantification] (∃x) is a rather difficult topic, and whether such testing should be available, and whether it would be useful, is debatable.
 
+=== Spy ===
+
+Usually code will be tested with as little additional code as possible, but sometimes it is necessary to check what is going on inside the code. For this we can use spies like <code>carp</code>, <code>cluck</code>, <code>croak</code>, and <code>confess</code>. A spy will do something unconditionally, and it is also a function closure that carry reference to the replaced function ([https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Spy.lua Spy.lua]).
+
+''NOTE'': Spies should not be called in the tested code, only as part of the test fixture.
+
+Spies can only be injected on provided code. That means code hidden away inside a module can't be tested. By including references only during testing otherwise hidden functionality can be exposed to testing, without making the code available for general use.
+
+''NOTE'': Seems like the injection mechanism is lost, a merge gone wrong?
+
+=== Reports and renderers ===
+
+Reports holds a trace of what goes on inside the fixtures, and the final outcome of each interpretation. The reports are rendered in a specific style, and can be one of ''vivid'', ''full'', or ''compact''. Compact is sufficient for creation of the indicator, and does not include the trace. Full is used as default, and includes the trace. Vivid is for the console and is strictly speaking not valid TAP.
+
+Reports and renders are not stable and will be changed.
+
+=== Translators ===
+
+The test results can be translated into other languages. To facilitate this the parsed examples are split into a reusable string and its arguments. The string can be used as a key for lookup in a table with translations, and the arguments can then be reinserted into the translated string. If the arguments can be adjusted to the new language it works quiite well, but for a lot of languages there are no way to translate the arguments properly.
+
+''NOTE'': This is only rudimentarly implemented.
