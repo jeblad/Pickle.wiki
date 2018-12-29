@@ -21,7 +21,6 @@ Assume we have a rather simple library <code>foo</code> on the form
     }
     return h
 
-
 This is a typical form for most libraries, and we can include it in other libraries as
 
     local foo = require 'foo'
@@ -69,13 +68,11 @@ The results from the tests are accessible through <code>reports</code>. In a Med
 
 == Library ==
 
-=== Preprocesses ===
-
 Preprocesses or conditioners are those methods that are run before the similarity test, which is our idea of what is a correct answer. After the similarity tests there are additional postprocesses to transform the test into our final outcome. That makes it possible to do a positive identification of a state and then negate that state, which is often easier to do than to test for the negative outcome.
 
 Preprocesses can be attached to both subjects and expectations, which gives slightly different testing styles. If the chain is started by <code>subject</code> then the preprocesses attach to the subject, while if it starts with <code>expect</code> then the preprocesses attach to the expectation. It is possible to start attaching to one of them and then shift to the other one. 
 
-==== Picks ====
+=== Picks ===
 
 Functions may return multiple values, and there are a number of methods to extract a specific value. Typical use is like
 
@@ -84,48 +81,83 @@ Functions may return multiple values, and there are a number of methods to extra
 
 The methods are named
 
-; adapt:first
-: <code>first()</code>
-: Make a pick for the first element in the returned list.
-; adapt:second
-: <code>second()</code>
-: Make a pick for the second element in the returned list.
-; adapt:third
-: <code>third()</code>
-: Make a pick for the third element in the returned list.
-; adapt:fourth
-: <code>fourth()</code>
-: Make a pick for the fourth element in the returned list.
-; adapt:fifth
-: <code>fifth()</code>
-: Make a pick for the fifth element in the returned list.
-; adapt:sixth
-: <code>sixth()</code>
-: Make a pick for the sixth element in the returned list.
-; adapt:seventh
-: <code>seventh()</code>
-: Make a pick for the seventh element in the returned list.
-; adapt:eight
-: <code>eight()</code>
-: Make a pick for the eight element in the returned list.
-; adapt:ninth
-: <code>ninth()</code>
-: Make a pick for the ninth element in the returned list.
-; adapt:tenth
-: <code>tenth()</code>
-: Make a pick for the tenth element in the returned list.
-; adapt:eleventh
-: <code>eleventh()</code>
-: Make a pick for the eleventh element in the returned list.
-; adapt:twelfth
-: <code>twelfth()</code>
-: Make a pick for the twelfth element in the returned list.
+==== adapt:first ====
+
+    first()
+
+Make a pick for the first element in the returned list.
+
+==== adapt:second ====
+
+    second()
+
+Make a pick for the second element in the returned list.
+
+==== adapt:third ====
+
+    third()
+
+Make a pick for the third element in the returned list.
+
+==== adapt:fourth ====
+
+    fourth()
+
+Make a pick for the fourth element in the returned list.
+
+==== adapt:fifth ====
+
+    fifth()
+
+Make a pick for the fifth element in the returned list.
+
+==== adapt:sixth ====
+
+    sixth()
+
+Make a pick for the sixth element in the returned list.
+
+==== adapt:seventh ====
+
+    seventh()
+
+Make a pick for the seventh element in the returned list.
+
+==== adapt:eight ====
+
+    eight()
+
+Make a pick for the eight element in the returned list.
+
+==== adapt:ninth ====
+
+    ninth()
+
+Make a pick for the ninth element in the returned list.
+
+==== adapt:tenth ====
+
+    tenth()
+
+Make a pick for the tenth element in the returned list.
+
+==== adapt:eleventh ====
+
+    eleventh()
+
+Make a pick for the eleventh element in the returned list.
+
+==== adapt:twelfth ====
+
+    twelfth()
+
+Make a pick for the twelfth element in the returned list.
 
 ''TODO'': It should be possible to give an optional type argument to the previous methods.
 
 ''TODO'': There should be <code>get(idx)</code> calls in addition to the previous methods, with negative indexes counting backwards.
 
-==== Transform ====
+=== Transform ===
 
 There are methods to tranform (or shift) from one form to another form. Most of them only change form and keep the same type, but some also change the type. They are more commonly called cast operators in other programming languages.
 
@@ -142,106 +174,204 @@ Formatters for ustrings (second levels are aliases)
 
 ''TODO'': Add description of type and reverse.
 
-; adapt:asNumber
-: <code>asNumber()</code>
-: Make a transform process to get the string as number.
-: Aliases:''number''
-; adapt:asString
-: <code>asString()</code>
-: Make a transform process to get the number as string.
-: Aliases: ''string''
-; adapt:asUpper
-: <code>asUpper()</code>
-: Make a transform process to get the string as upper case
-: Aliases: ''upper'', ''asUC'', ''uc''
-; adapt:asLower
-: <code>asLower()</code>
-: Make a transform process to get the string as lower case
-: Aliases: ''lower'', ''asLC'', ''lc''
-; adapt:asUpperFirst
-: <code>asUpperFirst()</code>
-: Make a transform process to get the string with first char as upper case
-: Aliases: ''upperfirst'', ''asUCFirst'', ''asUCfirst'', ''ucfirst''
-; adapt:asLowerFirst
-: <code>asLowerFirst()</code>
-: Make a transform process to get the string with first char as lower case
-: Aliases: ''lowerfirst'', ''asLCFirst'', ''asLCfirst'', ''lcfirst''
-; adapt:asNFC
-: <code>asNFC()</code>
-: Make a transform process to get the Unicode string as Normalized Form "C"
-: Aliases: ''nfc''
-; adapt:asNFD
-: <code>asNFD()</code>
-: Make a transform process to get the Unicode string as Normalized Form "D"
-: Aliases:''nfd''
-; adapt:asInteger
-: <code>asInteger()</code>
-: Make a transform process to get the integer part of the number
-: Aliases: ''integer''
-; adapt:asFraction
-: <code>asFraction()</code>
-: Make a transform process to get the fraction part of the number
-: Aliases: ''fraction''
-; adapt:asRound
-: <code>asRound()</code>
-: Make a transform process to get the rounded number
-: Aliases: ''round''
-; adapt:asFloor
-: <code>asFloor()</code>
-: Make a transform process to get the next lower number
-: Aliases: ''floor''
-; adapt:asCeil
-: <code>asCeil()</code>
-: Make a transform process to get the next higher number
-: Aliases: ''ceil''
+==== adapt:asNumber ====
 
-==== Condition ====
+    asNumber()
 
-; adapt:toBeEqual
-: <code>toBeEqual()</code>
-: Make a comparison process to check equality
-: Aliases: ''equal'', ''isEqual'', ''ifEqual''
-; adapt:toBeBooleanEqual
-: <code>toBeBooleanEqual()</code>
-: Make a comparison process to check boolean equality
-: Aliases: ''booleanequal'', ''isBooleanEqual'', ''ifBooleanEqual''
-; adapt:toBeStrictEqual
-: <code>toBeStrictEqual()</code>
-: Make a comparison process to check strict equality
-: Aliases: ''strictequal'', ''isStrictEqual'', ''ifStrictEqual''
-; adapt:toBeSame
-: <code>toBeSame()</code>
-:  Make a comparison process to check similarity
-: Aliases: ''same'', ''isSame'', ''ifSame''
-; adapt:toBeDeepEqual
-: <code>toBeDeepEqual()</code>
-: Make a comparison process to check deep equality
-: Aliases: ''deepequal'', ''isDeepEqual'', ''ifDeepEqual''
-; adapt:toBeContained
-: <code>toBeContained()</code>
-: Make a comparison process to check if first is contained in second
-: Aliases: ''contained'', ''isContained'', ''ifContained''
-; adapt:toBeLesserThan
-: <code>toBeLesserThan()</code>
-: Make a comparison process to check if first is strict lesser than second
-: Aliases: ''lesser'', ''lt'', ''toBeLesser'', ''toBeLT'', ''isLesser'', ''isLT'', ''ifLesser'', ''ifLT''
-; adapt:toBeGreaterThan
-: <code>toBeGreaterThan()</code>
-:  Make a comparison process to check if first is strict greater than second
-: Aliases: ''greater'', ''gt'', ''toBeGreater'', ''toBeGT'', ''isGreater'', ''isGT'', ''ifGreater'', ''ifGT''
-; adapt:toBeLesserOrEqual
-: <code>toBeLesserOrEqual()</code>
-: Make a comparison process to check if first is lesser or equal than second
-: Aliases: ''lesserOrEqual'', ''le'', ''toBeLE'', ''isLesserOrEqual'', ''isLE'', ''ifLesserOrEqual'', ''ifLE''
-; adapt:toBeGreaterOrEqual
-: <code>toBeGreaterOrEqual()</code>
-: Make a comparison process to check if first is strict greater or equal than second
-: Aliases: ''greaterOrEqual'', ''ge'', ''toBeGE'', ''isGreaterOrEqual'', ''isGE'', ''ifGreaterOrEqual'', ''ifGE''
-; adapt:toBeMatch
-: <code>toBeMatch()</code>
-: Make a comparison process to check if first is a match in second
-: Aliases: ''match'', ''isMatch'', ''ifMatch''
-; adapt:toBeUMatch
-: <code>toBeUMatch()</code>
-: Make a comparison process to check if first is an Unicode match in second
-: Aliases: ''umatch'', ''isUMatch'', ''ifUMatch''
+Make a transform process to get the string as number.
+
+Aliases:''number''
+
+==== adapt:asString ====
+
+    asString()
+
+Make a transform process to get the number as string.
+
+Aliases: ''string''
+
+==== adapt:asUpper ====
+
+    asUpper()
+
+Make a transform process to get the string as upper case
+
+Aliases: ''upper'', ''asUC'', ''uc''
+
+==== adapt:asLower ====
+
+    asLower()
+
+Make a transform process to get the string as lower case
+
+Aliases: ''lower'', ''asLC'', ''lc''
+
+==== adapt:asUpperFirst ====
+
+    asUpperFirst()
+
+Make a transform process to get the string with first char as upper case
+
+Aliases: ''upperfirst'', ''asUCFirst'', ''asUCfirst'', ''ucfirst''
+
+==== adapt:asLowerFirst ====
+
+    asLowerFirst()
+
+Make a transform process to get the string with first char as lower case
+
+Aliases: ''lowerfirst'', ''asLCFirst'', ''asLCfirst'', ''lcfirst''
+
+==== adapt:asNFC ====
+
+    asNFC()
+
+Make a transform process to get the Unicode string as Normalized Form "C"
+
+Aliases: ''nfc''
+
+==== adapt:asNFD ====
+
+    asNFD()
+
+Make a transform process to get the Unicode string as Normalized Form "D"
+
+Aliases:''nfd''
+
+==== adapt:asInteger ====
+
+    asInteger()
+
+Make a transform process to get the integer part of the number
+
+Aliases: ''integer''
+
+==== adapt:asFraction ====
+
+    asFraction()
+
+Make a transform process to get the fraction part of the number
+
+Aliases: ''fraction''
+
+==== adapt:asRound ====
+
+    asRound()
+
+Make a transform process to get the rounded number
+
+Aliases: ''round''
+
+==== adapt:asFloor ====
+
+    asFloor()
+
+Make a transform process to get the next lower number
+
+Aliases: ''floor''
+
+==== adapt:asCeil ====
+
+    asCeil()
+
+Make a transform process to get the next higher number
+
+Aliases: ''ceil''
+
+=== Condition ===
+
+==== adapt:toBeEqual ====
+
+    toBeEqual()
+
+Make a comparison process to check equality
+
+Aliases: ''equal'', ''isEqual'', ''ifEqual''
+
+==== adapt:toBeBooleanEqual ====
+
+    toBeBooleanEqual()
+
+Make a comparison process to check boolean equality
+
+Aliases: ''booleanequal'', ''isBooleanEqual'', ''ifBooleanEqual''
+
+==== adapt:toBeStrictEqual ====
+
+    toBeStrictEqual()
+
+Make a comparison process to check strict equality
+
+Aliases: ''strictequal'', ''isStrictEqual'', ''ifStrictEqual''
+
+==== adapt:toBeSame ====
+
+    toBeSame()
+
+Make a comparison process to check similarity
+
+Aliases: ''same'', ''isSame'', ''ifSame''
+
+==== adapt:toBeDeepEqual ====
+
+    toBeDeepEqual()
+
+Make a comparison process to check deep equality
+
+Aliases: ''deepequal'', ''isDeepEqual'', ''ifDeepEqual''
+
+==== adapt:toBeContained ====
+
+    toBeContained()
+
+Make a comparison process to check if first is contained in second
+
+Aliases: ''contained'', ''isContained'', ''ifContained''
+
+==== adapt:toBeLesserThan ====
+
+    toBeLesserThan()
+
+Make a comparison process to check if first is strict lesser than second
+
+Aliases: ''lesser'', ''lt'', ''toBeLesser'', ''toBeLT'', ''isLesser'', ''isLT'', ''ifLesser'', ''ifLT''
+
+==== adapt:toBeGreaterThan ====
+
+    toBeGreaterThan()
+
+Make a comparison process to check if first is strict greater than second
+
+Aliases: ''greater'', ''gt'', ''toBeGreater'', ''toBeGT'', ''isGreater'', ''isGT'', ''ifGreater'', ''ifGT''
+
+==== adapt:toBeLesserOrEqual ====
+
+    toBeLesserOrEqual()
+
+Make a comparison process to check if first is lesser or equal than second
+
+Aliases: ''lesserOrEqual'', ''le'', ''toBeLE'', ''isLesserOrEqual'', ''isLE'', ''ifLesserOrEqual'', ''ifLE''
+
+==== adapt:toBeGreaterOrEqual ====
+
+    toBeGreaterOrEqual()
+
+Make a comparison process to check if first is strict greater or equal than second
+
+Aliases: ''greaterOrEqual'', ''ge'', ''toBeGE'', ''isGreaterOrEqual'', ''isGE'', ''ifGreaterOrEqual'', ''ifGE''
+
+==== adapt:toBeMatch ====
+
+    toBeMatch()
+
+Make a comparison process to check if first is a match in second
+
+Aliases: ''match'', ''isMatch'', ''ifMatch''
+
+==== adapt:toBeUMatch ====
+
+    toBeUMatch()
+
+Make a comparison process to check if first is an Unicode match in second
+
+Aliases: ''umatch'', ''isUMatch'', ''ifUMatch''
