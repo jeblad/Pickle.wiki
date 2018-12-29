@@ -16,18 +16,18 @@ There are several ways to implement objects in Lua, but we can safely assume tha
 
 Assume we have a rather simple library <code>foo</code> on the form
 
-    local h = {
-        bar = function() return 'baz' end
-    }
-    return h
+  local h = {
+    bar = function() return 'baz' end
+  }
+  return h
 
 This is a typical form for most libraries, and we can include it in other libraries as
 
-    local foo = require 'foo'
+  local foo = require 'foo'
 
 and this can be used in our test fixtures as
 
-    subject = require 'foo'
+  subject = require 'foo'
 
 The form <code>local subject = require 'foo'</code> should not be used inside our tests, as this will not work as expected. This creates a local variable, while we want to assign the required lib to a pre-existing variable. Or really we want to assign the required library to a pre-existing table by use of overloaded operators.
 
@@ -38,33 +38,33 @@ It is also possible to set the testee as a temporal, by instead use a call synta
 ''TODO'': Verify this!
 In its simple form it is already ready for testing. The instance from the submerges in the <code>subject = require 'foo'</code> line and emerges in the <code>conditions</code> structure. Because that is available through <code>subject</code> and <code>expect</code> we can add simple tests like
 
-    subject = require 'foo'
-    subject :bar() :toBe( 'baz' )
+  subject = require 'foo'
+  subject :bar() :toBe( 'baz' )
 
 or in call-style
 
-    subject(require 'foo') :toBe( 'baz' )
+  subject(require 'foo') :toBe( 'baz' )
 
 The final <code>toBe( 'baz' )</code> does a little magic, it sets the opposite value of the initial access method. If the initial access method is <code>subject</code> then it sets the temporal expect, if it is <code>expect</code> then it sets the temporal subject. It will not push the value on the subject or expect stacks.
 
 Note in particular that these gives the same result (here the testee is not a required library and is defined inline)
 
-    subject = 'a'
-    expect :toBe( 'a' ) -- gives true
-    expect( 'a' ) :toBeSame() -- gives true
+  subject = 'a'
+  expect :toBe( 'a' ) -- gives true
+  expect( 'a' ) :toBeSame() -- gives true
 
 this is also the same
 
-    subject = 'a'
-    expect = 'a'
-    subject :toBeSame() -- gives true
-    expect :toBeSame() -- gives true
-    condition :toBeSame() -- gives true
+  subject = 'a'
+  expect = 'a'
+  subject :toBeSame() -- gives true
+  expect :toBeSame() -- gives true
+  condition :toBeSame() -- gives true
 
 The results from the tests are accessible through <code>reports</code>. In a Mediawiki-context the reports can be shown by calling <code>mw.log</code>
 
-    expect( 'baz' ) :toBe( 'baz' ) -- gives true
-    mw.log( report() ) -- gives a complete report
+  expect( 'baz' ) :toBe( 'baz' ) -- gives true
+  mw.log( report() ) -- gives a complete report
 
 == Library ==
 
@@ -76,80 +76,80 @@ Preprocesses can be attached to both subjects and expectations, which gives slig
 
 Functions may return multiple values, and there are a number of methods to extract a specific value. Typical use is like
 
-    expect('a', 'b', 'c') :first() :toBe('a') -- gives true
-    expect('a', 'b', 'c') :second() :toBe('a') -- gives false
+  expect('a', 'b', 'c') :first() :toBe('a') -- gives true
+  expect('a', 'b', 'c') :second() :toBe('a') -- gives false
 
 The methods are named
 
 ==== adapt:first ====
 
-    first()
+  first()
 
 Make a pick for the first element in the returned list.
 
 ==== adapt:second ====
 
-    second()
+  second()
 
 Make a pick for the second element in the returned list.
 
 ==== adapt:third ====
 
-    third()
+  third()
 
 Make a pick for the third element in the returned list.
 
 ==== adapt:fourth ====
 
-    fourth()
+  fourth()
 
 Make a pick for the fourth element in the returned list.
 
 ==== adapt:fifth ====
 
-    fifth()
+  fifth()
 
 Make a pick for the fifth element in the returned list.
 
 ==== adapt:sixth ====
 
-    sixth()
+  sixth()
 
 Make a pick for the sixth element in the returned list.
 
 ==== adapt:seventh ====
 
-    seventh()
+  seventh()
 
 Make a pick for the seventh element in the returned list.
 
 ==== adapt:eight ====
 
-    eight()
+  eight()
 
 Make a pick for the eight element in the returned list.
 
 ==== adapt:ninth ====
 
-    ninth()
+  ninth()
 
 Make a pick for the ninth element in the returned list.
 
 ==== adapt:tenth ====
 
-    tenth()
+  tenth()
 
 Make a pick for the tenth element in the returned list.
 
 ==== adapt:eleventh ====
 
-    eleventh()
+  eleventh()
 
 Make a pick for the eleventh element in the returned list.
 
 ==== adapt:twelfth ====
 
-    twelfth()
+  twelfth()
 
 Make a pick for the twelfth element in the returned list.
 
@@ -163,8 +163,8 @@ There are methods to tranform (or shift) from one form to another form. Most of 
 
 A few examples on methods for casting types between strings and numbers
 
-    subject( '42' ) :asNumber() :toBe( 42 )
-    subject( 42 ) :asString() :toBe( '42' )
+  subject( '42' ) :asNumber() :toBe( 42 )
+  subject( 42 ) :asString() :toBe( '42' )
 
 ''TODO'': There should be methods for casting types between strings and localized numbers.
 
@@ -176,7 +176,7 @@ Formatters for ustrings (second levels are aliases)
 
 ==== adapt:asNumber ====
 
-    asNumber()
+  asNumber()
 
 Make a transform process to get the string as number.
 
@@ -184,7 +184,7 @@ Aliases:''number''
 
 ==== adapt:asString ====
 
-    asString()
+  asString()
 
 Make a transform process to get the number as string.
 
@@ -192,7 +192,7 @@ Aliases: ''string''
 
 ==== adapt:asUpper ====
 
-    asUpper()
+  asUpper()
 
 Make a transform process to get the string as upper case
 
@@ -200,7 +200,7 @@ Aliases: ''upper'', ''asUC'', ''uc''
 
 ==== adapt:asLower ====
 
-    asLower()
+  asLower()
 
 Make a transform process to get the string as lower case
 
@@ -208,7 +208,7 @@ Aliases: ''lower'', ''asLC'', ''lc''
 
 ==== adapt:asUpperFirst ====
 
-    asUpperFirst()
+  asUpperFirst()
 
 Make a transform process to get the string with first char as upper case
 
@@ -216,7 +216,7 @@ Aliases: ''upperfirst'', ''asUCFirst'', ''asUCfirst'', ''ucfirst''
 
 ==== adapt:asLowerFirst ====
 
-    asLowerFirst()
+  asLowerFirst()
 
 Make a transform process to get the string with first char as lower case
 
@@ -224,7 +224,7 @@ Aliases: ''lowerfirst'', ''asLCFirst'', ''asLCfirst'', ''lcfirst''
 
 ==== adapt:asNFC ====
 
-    asNFC()
+  asNFC()
 
 Make a transform process to get the Unicode string as Normalized Form "C"
 
@@ -232,7 +232,7 @@ Aliases: ''nfc''
 
 ==== adapt:asNFD ====
 
-    asNFD()
+  asNFD()
 
 Make a transform process to get the Unicode string as Normalized Form "D"
 
@@ -240,7 +240,7 @@ Aliases:''nfd''
 
 ==== adapt:asInteger ====
 
-    asInteger()
+  asInteger()
 
 Make a transform process to get the integer part of the number
 
@@ -248,7 +248,7 @@ Aliases: ''integer''
 
 ==== adapt:asFraction ====
 
-    asFraction()
+  asFraction()
 
 Make a transform process to get the fraction part of the number
 
@@ -256,7 +256,7 @@ Aliases: ''fraction''
 
 ==== adapt:asRound ====
 
-    asRound()
+  asRound()
 
 Make a transform process to get the rounded number
 
@@ -264,7 +264,7 @@ Aliases: ''round''
 
 ==== adapt:asFloor ====
 
-    asFloor()
+  asFloor()
 
 Make a transform process to get the next lower number
 
@@ -272,7 +272,7 @@ Aliases: ''floor''
 
 ==== adapt:asCeil ====
 
-    asCeil()
+  asCeil()
 
 Make a transform process to get the next higher number
 
@@ -282,7 +282,7 @@ Aliases: ''ceil''
 
 ==== adapt:toBeEqual ====
 
-    toBeEqual()
+  toBeEqual()
 
 Make a comparison process to check equality
 
@@ -290,7 +290,7 @@ Aliases: ''equal'', ''isEqual'', ''ifEqual''
 
 ==== adapt:toBeBooleanEqual ====
 
-    toBeBooleanEqual()
+  toBeBooleanEqual()
 
 Make a comparison process to check boolean equality
 
@@ -298,7 +298,7 @@ Aliases: ''booleanequal'', ''isBooleanEqual'', ''ifBooleanEqual''
 
 ==== adapt:toBeStrictEqual ====
 
-    toBeStrictEqual()
+  toBeStrictEqual()
 
 Make a comparison process to check strict equality
 
@@ -306,7 +306,7 @@ Aliases: ''strictequal'', ''isStrictEqual'', ''ifStrictEqual''
 
 ==== adapt:toBeSame ====
 
-    toBeSame()
+  toBeSame()
 
 Make a comparison process to check similarity
 
@@ -314,7 +314,7 @@ Aliases: ''same'', ''isSame'', ''ifSame''
 
 ==== adapt:toBeDeepEqual ====
 
-    toBeDeepEqual()
+  toBeDeepEqual()
 
 Make a comparison process to check deep equality
 
@@ -322,7 +322,7 @@ Aliases: ''deepequal'', ''isDeepEqual'', ''ifDeepEqual''
 
 ==== adapt:toBeContained ====
 
-    toBeContained()
+  toBeContained()
 
 Make a comparison process to check if first is contained in second
 
@@ -330,7 +330,7 @@ Aliases: ''contained'', ''isContained'', ''ifContained''
 
 ==== adapt:toBeLesserThan ====
 
-    toBeLesserThan()
+  toBeLesserThan()
 
 Make a comparison process to check if first is strict lesser than second
 
@@ -338,7 +338,7 @@ Aliases: ''lesser'', ''lt'', ''toBeLesser'', ''toBeLT'', ''isLesser'', ''isLT'',
 
 ==== adapt:toBeGreaterThan ====
 
-    toBeGreaterThan()
+  toBeGreaterThan()
 
 Make a comparison process to check if first is strict greater than second
 
@@ -346,7 +346,7 @@ Aliases: ''greater'', ''gt'', ''toBeGreater'', ''toBeGT'', ''isGreater'', ''isGT
 
 ==== adapt:toBeLesserOrEqual ====
 
-    toBeLesserOrEqual()
+  toBeLesserOrEqual()
 
 Make a comparison process to check if first is lesser or equal than second
 
@@ -354,7 +354,7 @@ Aliases: ''lesserOrEqual'', ''le'', ''toBeLE'', ''isLesserOrEqual'', ''isLE'', '
 
 ==== adapt:toBeGreaterOrEqual ====
 
-    toBeGreaterOrEqual()
+  toBeGreaterOrEqual()
 
 Make a comparison process to check if first is strict greater or equal than second
 
@@ -362,7 +362,7 @@ Aliases: ''greaterOrEqual'', ''ge'', ''toBeGE'', ''isGreaterOrEqual'', ''isGE'',
 
 ==== adapt:toBeMatch ====
 
-    toBeMatch()
+  toBeMatch()
 
 Make a comparison process to check if first is a match in second
 
@@ -370,7 +370,7 @@ Aliases: ''match'', ''isMatch'', ''ifMatch''
 
 ==== adapt:toBeUMatch ====
 
-    toBeUMatch()
+  toBeUMatch()
 
 Make a comparison process to check if first is an Unicode match in second
 
