@@ -114,129 +114,93 @@ The methods are named
 ''TODO'': There should be <code>get(idx)</code> calls in addition to the previous methods, with negative indexes counting backwards.
 
 
-==== Casting ====
+==== Transform ====
 
-A few methods for casting types between strings and numbers (second levels are aliases)
+There are methods to tranform (or shift) from one form to another form. Most of them only change form and keep the same type, but some also change the type. They are more commonly called cast operators in other programming languages.
+
+A few examples on methods for casting types between strings and numbers
 
     subject( '42' ) :asNumber() :toBe( 42 )
     subject( 42 ) :asString() :toBe( '42' )
 
-* <code>asNumber()</code> – root form, cast string into number
-** number – alias for asNumber
-* <code>asString()</code> – root form, cast number into string
-** string – alias for asString
-
 ''TODO'': There should be methods for casting types between strings and localized numbers.
-
-==== Formatters ====
-
-There are formatters to shift from one form of a specific type to another form of the same type
-
-Formatters for strings (second levels are aliases)
-
-* <code>asUpper()</code> – shift all characters from lower case to upper case
-** upper – alias for asUpper
-** asUC – alias for asUpper
-** uc – alias for asUpper
-* <code>asLower()</code> – shift all characters from upper case to lower case
-** lower – alias for asLower
-** asLC – alias for asLower
-** lc – alias for asLower
-* <code>asUpperFirst()</code> – shift first character from lower case to upper case
-** upperfirst – alias for asUpperFirst
-** asUCFirst – alias for asUpperFirst
-** asUCfirst – alias for asUpperFirst
-** ucfirst – alias for asUpperFirst
-* <code>asLowerFirst()</code> – shift first character from upper case to lower case
-** lowerfirst – alias for asLowerFirst
-** asLCFirst – alias for asLowerFirst
-** asLCfirst – alias for asLowerFirst
-** lcfirst – alias for asLowerFirst
 
 Formatters for ustrings (second levels are aliases)
 
 * … same as methods for strings, except they has an "u" attached
-* <code>asNFC()</code> – transform unicode string into Normalized Form C
-** nfc – alias for asNFC
-* <code>asNFD()</code> – transform unicode string into Normalized Form C
-** nfd – alias for asNFD
 
-Formatters for numbers (second levels are aliases)
-
-* <code>asInteger()</code> – extract the integer part from the number
-** integer – alias for asInteger
-* <code>asFraction()</code> – extract the fraction part from the number
-** fraction – alias for asFraction
-* <code>asRound()</code> – round the number to an integer
-** round – alias for asRound
-* <code>asFloor()</code> – round the number down to the closest integer
-** floor – alias for asFloor
-* <code>asCeil()</code> – round the number up to the closest integer
-** ceil – alias for asCeil
-
-* <code>toBeEqual()</code> – Make a comparison process to check equality
-** equal – alias for toBeEqual
-** isEqual – alias for toBeEqual
-** ifEqual – alias for toBeEqual
-* <code>toBeBooleanEqual()</code> – Make a comparison process to check boolean equality
-** booleanequal – alias for toBeBooleanEqual
-** isBooleanEqual – alias for toBeBooleanEqual
-** ifBooleanEqual – alias for toBeBooleanEqual
-* <code>toBeStrictEqual()</code> – Make a comparison process to check strict equality
-** strictequal – alias for toBeStrictEqual
-** isStrictEqual – alias for toBeStrictEqual
-** ifStrictEqual – alias for toBeStrictEqual
-* <code>toBeSame()</code> –  Make a comparison process to check similarity
-** same – alias for toBeSame
-** isSame – alias for toBeSame
-** ifSame – alias for toBeSame
-* <code>toBeDeepEqual()</code> – Make a comparison process to check deep equality
-** deepequal – alias for toBeDeepEqual
-** isDeepEqual – alias for toBeDeepEqual
-** ifDeepEqual – alias for toBeDeepEqual
-* <code>toBeContained()</code> – Make a comparison process to check if first is contained in second
-** contained – alias for toBeContained
-** isContained – alias for toBeContained
-** ifContained – alias for toBeContained
-* <code>toBeLesserThan()</code> – Make a comparison process to check if first is strict lesser than second
-** lesser – alias for toBeLesserThan
-** lt – alias for toBeLesserThan
-** toBeLesser – alias for toBeLesserThan
-** toBeLT – alias for toBeLesserThan
-** isLesser – alias for toBeLesserThan
-** isLT – alias for toBeLesserThan
-** ifLesser – alias for toBeLesserThan
-** ifLT – alias for toBeLesserThan
-* <code>toBeGreaterThan()</code> –  Make a comparison process to check if first is strict greater than second
-** greater – alias for toBeGreaterThan
-** gt – alias for toBeGreaterThan
-** toBeGreater – alias for toBeGreaterThan
-** toBeGT – alias for toBeGreaterThan
-** isGreater – alias for toBeGreaterThan
-** isGT – alias for toBeGreaterThan
-** ifGreater – alias for toBeGreaterThan
-** ifGT – alias for toBeGreaterThan
-* <code>toBeLesserOrEqual()</code> – Make a comparison process to check if first is lesser or equal than second
-** lesserOrEqual – alias for toBeLesserOrEqual
-** le – alias for toBeLesserOrEqual
-** toBeLE – alias for toBeLesserOrEqual
-** isLesserOrEqual – alias for toBeLesserOrEqual
-** isLE – alias for toBeLesserOrEqual
-** ifLesserOrEqual – alias for toBeLesserOrEqual
-** ifLE – alias for toBeLesserOrEqual
-* <code>toBeGreaterOrEqual()</code> – Make a comparison process to check if first is strict greater or equal than second
-** greaterOrEqual – alias for toBeGreaterOrEqual
-** ge – alias for toBeGreaterOrEqual
-** toBeGE – alias for toBeGreaterOrEqual
-** isGreaterOrEqual – alias for toBeGreaterOrEqual
-** isGE – alias for toBeGreaterOrEqual
-** ifGreaterOrEqual – alias for toBeGreaterOrEqual
-** ifGE – alias for toBeGreaterOrEqual
-* <code>toBeMatch()</code> – Make a comparison process to check if first is a match in second
-** match – alias for toBeMatch
-** isMatch – alias for toBeMatch
-** ifMatch – alias for toBeMatch
-* <code>toBeUMatch()</code> – Make a comparison process to check if first is an Unicode match in second
-** umatch – alias for toBeUMatch
-** isUMatch – alias for toBeUMatch
-** ifUMatch – alias for toBeUMatch
+; <code>asNumber()</code>
+: Make a transform process to get the string as number.
+: Aliases:''number''
+; <code>asString()</code>
+: Make a transform process to get the number as string.
+: Aliases: ''string''
+; <code>asUpper()</code>
+: shift all characters from lower case to upper case
+: Aliases: ''upper'', ''asUC'', ''uc''
+; <code>asLower()</code>
+: shift all characters from upper case to lower case
+: Aliases: ''lower'', ''asLC'', ''lc''
+; <code>asUpperFirst()</code>
+: shift first character from lower case to upper case
+: Aliases: ''upperfirst'', ''asUCFirst'', ''asUCfirst'', ''ucfirst''
+; <code>asLowerFirst()</code>
+: shift first character from upper case to lower case
+: Aliases: ''lowerfirst'', ''asLCFirst'', ''asLCfirst'', ''lcfirst''
+; <code>asNFC()</code>
+: transform unicode string into Normalized Form C
+: Aliases: ''nfc''
+; <code>asNFD()</code>
+: transform unicode string into Normalized Form C
+: Aliases:''nfd''
+; <code>asInteger()</code>
+: extract the integer part from the number
+: Aliases: ''integer''
+; <code>asFraction()</code>
+: extract the fraction part from the number
+: Aliases: ''fraction''
+; <code>asRound()</code>
+: round the number to an integer
+: Aliases: ''round''
+; <code>asFloor()</code>
+: round the number down to the closest integer
+: Aliases: ''floor''
+; <code>asCeil()</code>
+: round the number up to the closest integer
+: Aliases: ''ceil''
+; <code>toBeEqual()</code>
+: Make a comparison process to check equality
+: Aliases: ''equal'', ''isEqual'', ''ifEqual''
+; <code>toBeBooleanEqual()</code>
+: Make a comparison process to check boolean equality
+: Aliases: ''booleanequal'', ''isBooleanEqual'', ''ifBooleanEqual''
+; <code>toBeStrictEqual()</code>
+: Make a comparison process to check strict equality
+: Aliases: ''strictequal'', ''isStrictEqual'', ''ifStrictEqual''
+; <code>toBeSame()</code>
+:  Make a comparison process to check similarity
+: Aliases: ''same'', ''isSame'', ''ifSame''
+; <code>toBeDeepEqual()</code>
+: Make a comparison process to check deep equality
+: Aliases: ''deepequal'', ''isDeepEqual'', ''ifDeepEqual''
+; <code>toBeContained()</code>
+: Make a comparison process to check if first is contained in second
+: Aliases: ''contained'', ''isContained'', ''ifContained''
+; <code>toBeLesserThan()</code>
+: Make a comparison process to check if first is strict lesser than second
+: Aliases: ''lesser'', ''lt'', ''toBeLesser'', ''toBeLT'', ''isLesser'', ''isLT'', ''ifLesser'', ''ifLT''
+; <code>toBeGreaterThan()</code>
+:  Make a comparison process to check if first is strict greater than second
+: Aliases: ''greater'', ''gt'', ''toBeGreater'', ''toBeGT'', ''isGreater'', ''isGT'', ''ifGreater'', ''ifGT''
+; <code>toBeLesserOrEqual()</code>
+: Make a comparison process to check if first is lesser or equal than second
+: Aliases: ''lesserOrEqual'', ''le'', ''toBeLE'', ''isLesserOrEqual'', ''isLE'', ''ifLesserOrEqual'', ''ifLE''
+; <code>toBeGreaterOrEqual()</code>
+: Make a comparison process to check if first is strict greater or equal than second
+: Aliases: ''greaterOrEqual'', ''ge'', ''toBeGE'', ''isGreaterOrEqual'', ''isGE'', ''ifGreaterOrEqual'', ''ifGE''
+; <code>toBeMatch()</code>
+: Make a comparison process to check if first is a match in second
+: Aliases: ''match'', ''isMatch'', ''ifMatch''
+; <code>toBeUMatch()</code>
+: Make a comparison process to check if first is an Unicode match in second
+: Aliases: ''umatch'', ''isUMatch'', ''ifUMatch''
