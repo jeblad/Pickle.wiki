@@ -1,0 +1,239 @@
+= Expect =
+
+This is a test-lib based on ''expectations'', that is we say what the subject is expected to do. This is slightly different from the typical [https://en.wikipedia.org/wiki/Assertion_(software_development) assertation] style testing libs. Expectations are common in several testing frameworks, but the style implemented has its own quirks to make it work in our environment.
+
+The main difference is that an assertion says whats wrong and stops executing, but an expectation says whats right and continue execution. In addition there are some magic behind the scenes to allow the subjects and expectations to be set up for repeated testing.
+
+== Core idea ==
+
+There are three access functions; <code>subject()</code>, <code>expect()</code>, and <code>reports()</code>. They all act as accessors to several internal structures, but in particular the first two act as accessors to a [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua Adapt.lua] object. The first two also has their own stacks for storing objects assigned to them. That makes it possible to keep subjects and expectations for later testing, and especially to set up partial fixtures for repeated testing.
+
+The call <code>expect()</code> is implemented as a variation of ''Adapt'', where the variation allows calling this with any argument. This variation defines a test value giveven as an explicit argument, and run conditions against this value. We may say this is the closest we have to a plain assertion.
+
+This call has a twin <code>subject()</code> which is nearly identical, but it is automatically set within calls to <code>describe()</code>, <code>context()</code>, and <code>it()</code> to be the same as the ''subject'' argument. As the state of the ''subject'' argument changes, so will the outcome of the <code>subject()</code> change.
+
+There are several ways to implement objects in Lua, but we can safely assume that most objects we want to test will be based on tables. By implementing additional accessors we can test other types of objects too, but most of the time we will be testing tables.
+
+Assume we have a rather simple library <code>foo</code> on the form
+
+    local h = {
+        bar = function() return 'baz' end
+    }
+    return h
+
+
+This is a typical form for most libraries, and we can include it in other libraries as
+
+    local foo = require 'foo'
+
+and this can be used in our test fixtures as
+
+    subject = require 'foo'
+
+The form <code>local subject = require 'foo'</code> should not be used inside our tests, as this will not work as expected. This creates a local variable, while we want to assign the required lib to a pre-existing variable. Or really we want to assign the required library to a pre-existing table by use of overloaded operators.
+
+It is also possible to set the testee as a temporal, by instead use a call syntax, like <code>subject( require 'foo' )</code>. This will place the object in a temporary store in the condition object created by the access method. 
+
+''Note'': Testing are done on the object returned from the library, and if that object maintain a state, then it will be retained from call to call. We may say that we are testing a specific instance of the object and not the library. This can lead to bogus tests, so be careful!
+
+''TODO'': Verify this!
+In its simple form it is already ready for testing. The instance from the submerges in the <code>subject = require 'foo'</code> line and emerges in the <code>conditions</code> structure. Because that is available through <code>subject</code> and <code>expect</code> we can add simple tests like
+
+    subject = require 'foo'
+    subject :bar() :toBe( 'baz' )
+
+or in call-style
+
+    subject(require 'foo') :toBe( 'baz' )
+
+The final <code>toBe( 'baz' )</code> does a little magic, it sets the opposite value of the initial access method. If the initial access method is <code>subject</code> then it sets the temporal expect, if it is <code>expect</code> then it sets the temporal subject. It will not push the value on the subject or expect stacks.
+
+Note in particular that these gives the same result (here the testee is not a required library and is defined inline)
+
+    subject = 'a'
+    expect :toBe( 'a' ) -- gives true
+    expect( 'a' ) :toBeSame() -- gives true
+
+this is also the same
+
+    subject = 'a'
+    expect = 'a'
+    subject :toBeSame() -- gives true
+    expect :toBeSame() -- gives true
+    condition :toBeSame() -- gives true
+
+The results from the tests are accessible through <code>reports</code>. In a Mediawiki-context the reports can be shown by calling <code>mw.log</code>
+
+    expect( 'baz' ) :toBe( 'baz' ) -- gives true
+    mw.log( report() ) -- gives a complete report
+
+== Library ==
+
+=== Preprocesses ===
+
+Preprocesses or conditioners are those methods that are run before the similarity test, which is our idea of what is a correct answer. After the similarity tests there are additional postprocesses to transform the test into our final outcome. That makes it possible to do a positive identification of a state and then negate that state, which is often easier to do than to test for the negative outcome.
+
+Preprocesses can be attached to both subjects and expectations, which gives slightly different testing styles. If the chain is started by <code>subject</code> then the preprocesses attach to the subject, while if it starts with <code>expect</code> then the preprocesses attach to the expectation. It is possible to start attaching to one of them and then shift to the other one. 
+
+==== Picks ====
+
+Functions may return multiple values, and there are a number of methods to extract a specific value. Typical use is like
+
+    expect('a', 'b', 'c') :first() :toBe('a') -- gives true
+    expect('a', 'b', 'c') :second() :toBe('a') -- gives false
+
+The methods are named
+
+; <code>first()</code>
+: Make a pick for the first element in the returned list.
+; <code>second()</code>
+: Make a pick for the second element in the returned list.
+; <code>third()</code>
+: Make a pick for the third element in the returned list.
+; <code>fourth()</code>
+: Make a pick for the fourth element in the returned list.
+; <code>fifth()</code>
+: Make a pick for the fifth element in the returned list.
+; <code>sixth()</code>
+: Make a pick for the sixth element in the returned list.
+; <code>seventh()</code>
+: Make a pick for the seventh element in the returned list.
+; <code>eight()</code>
+: Make a pick for the eight element in the returned list.
+; <code>ninth()</code>
+: Make a pick for the ninth element in the returned list.
+; <code>tenth()</code>
+: Make a pick for the tenth element in the returned list.
+; <code>eleventh()</code>
+: Make a pick for the eleventh element in the returned list.
+; <code>twelfth()</code>
+: Make a pick for the twelfth element in the returned list.
+
+''TODO'': There should be a simple <code>get(idx)</code> in addition to the previous methods.
+
+==== Casting ====
+
+A few methods for casting types between strings and numbers (second levels are aliases)
+
+    subject( '42' ) :asNumber() :toBe( 42 )
+    subject( 42 ) :asString() :toBe( '42' )
+
+* <code>asNumber()</code> – root form, cast string into number
+** number – alias for asNumber
+* <code>asString()</code> – root form, cast number into string
+** string – alias for asString
+
+''TODO'': There should be methods for casting types between strings and localized numbers.
+
+==== Formatters ====
+
+There are formatters to shift from one form of a specific type to another form of the same type
+
+Formatters for strings (second levels are aliases)
+
+* <code>asUpper()</code> – shift all characters from lower case to upper case
+** upper – alias for asUpper
+** asUC – alias for asUpper
+** uc – alias for asUpper
+* <code>asLower()</code> – shift all characters from upper case to lower case
+** lower – alias for asLower
+** asLC – alias for asLower
+** lc – alias for asLower
+* <code>asUpperFirst()</code> – shift first character from lower case to upper case
+** upperfirst – alias for asUpperFirst
+** asUCFirst – alias for asUpperFirst
+** asUCfirst – alias for asUpperFirst
+** ucfirst – alias for asUpperFirst
+* <code>asLowerFirst()</code> – shift first character from upper case to lower case
+** lowerfirst – alias for asLowerFirst
+** asLCFirst – alias for asLowerFirst
+** asLCfirst – alias for asLowerFirst
+** lcfirst – alias for asLowerFirst
+
+Formatters for ustrings (second levels are aliases)
+
+* … same as methods for strings, except they has an "u" attached
+* <code>asNFC()</code> – transform unicode string into Normalized Form C
+** nfc – alias for asNFC
+* <code>asNFD()</code> – transform unicode string into Normalized Form C
+** nfd – alias for asNFD
+
+Formatters for numbers (second levels are aliases)
+
+* <code>asInteger()</code> – extract the integer part from the number
+** integer – alias for asInteger
+* <code>asFraction()</code> – extract the fraction part from the number
+** fraction – alias for asFraction
+* <code>asRound()</code> – round the number to an integer
+** round – alias for asRound
+* <code>asFloor()</code> – round the number down to the closest integer
+** floor – alias for asFloor
+* <code>asCeil()</code> – round the number up to the closest integer
+** ceil – alias for asCeil
+
+* <code>toBeEqual()</code> – Make a comparison process to check equality
+** equal – alias for toBeEqual
+** isEqual – alias for toBeEqual
+** ifEqual – alias for toBeEqual
+* <code>toBeBooleanEqual()</code> – Make a comparison process to check boolean equality
+** booleanequal – alias for toBeBooleanEqual
+** isBooleanEqual – alias for toBeBooleanEqual
+** ifBooleanEqual – alias for toBeBooleanEqual
+* <code>toBeStrictEqual()</code> – Make a comparison process to check strict equality
+** strictequal – alias for toBeStrictEqual
+** isStrictEqual – alias for toBeStrictEqual
+** ifStrictEqual – alias for toBeStrictEqual
+* <code>toBeSame()</code> –  Make a comparison process to check similarity
+** same – alias for toBeSame
+** isSame – alias for toBeSame
+** ifSame – alias for toBeSame
+* <code>toBeDeepEqual()</code> – Make a comparison process to check deep equality
+** deepequal – alias for toBeDeepEqual
+** isDeepEqual – alias for toBeDeepEqual
+** ifDeepEqual – alias for toBeDeepEqual
+* <code>toBeContained()</code> – Make a comparison process to check if first is contained in second
+** contained – alias for toBeContained
+** isContained – alias for toBeContained
+** ifContained – alias for toBeContained
+* <code>toBeLesserThan()</code> – Make a comparison process to check if first is strict lesser than second
+** lesser – alias for toBeLesserThan
+** lt – alias for toBeLesserThan
+** toBeLesser – alias for toBeLesserThan
+** toBeLT – alias for toBeLesserThan
+** isLesser – alias for toBeLesserThan
+** isLT – alias for toBeLesserThan
+** ifLesser – alias for toBeLesserThan
+** ifLT – alias for toBeLesserThan
+* <code>toBeGreaterThan()</code> –  Make a comparison process to check if first is strict greater than second
+** greater – alias for toBeGreaterThan
+** gt – alias for toBeGreaterThan
+** toBeGreater – alias for toBeGreaterThan
+** toBeGT – alias for toBeGreaterThan
+** isGreater – alias for toBeGreaterThan
+** isGT – alias for toBeGreaterThan
+** ifGreater – alias for toBeGreaterThan
+** ifGT – alias for toBeGreaterThan
+* <code>toBeLesserOrEqual()</code> – Make a comparison process to check if first is lesser or equal than second
+** lesserOrEqual – alias for toBeLesserOrEqual
+** le – alias for toBeLesserOrEqual
+** toBeLE – alias for toBeLesserOrEqual
+** isLesserOrEqual – alias for toBeLesserOrEqual
+** isLE – alias for toBeLesserOrEqual
+** ifLesserOrEqual – alias for toBeLesserOrEqual
+** ifLE – alias for toBeLesserOrEqual
+* <code>toBeGreaterOrEqual()</code> – Make a comparison process to check if first is strict greater or equal than second
+** greaterOrEqual – alias for toBeGreaterOrEqual
+** ge – alias for toBeGreaterOrEqual
+** toBeGE – alias for toBeGreaterOrEqual
+** isGreaterOrEqual – alias for toBeGreaterOrEqual
+** isGE – alias for toBeGreaterOrEqual
+** ifGreaterOrEqual – alias for toBeGreaterOrEqual
+** ifGE – alias for toBeGreaterOrEqual
+* <code>toBeMatch()</code> – Make a comparison process to check if first is a match in second
+** match – alias for toBeMatch
+** isMatch – alias for toBeMatch
+** ifMatch – alias for toBeMatch
+* <code>toBeUMatch()</code> – Make a comparison process to check if first is an Unicode match in second
+** umatch – alias for toBeUMatch
+** isUMatch – alias for toBeUMatch
+** ifUMatch – alias for toBeUMatch
