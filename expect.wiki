@@ -109,7 +109,10 @@ The methods are named
 ; <code>twelfth()</code>
 : Make a pick for the twelfth element in the returned list.
 
-''TODO'': There should be a simple <code>get(idx)</code> in addition to the previous methods.
+''TODO'': It should be possible to give an optional type argument to the previous methods.
+
+''TODO'': There should be <code>get(idx)</code> calls in addition to the previous methods, with negative indexes counting backwards.
+
 
 ==== Casting ====
 
