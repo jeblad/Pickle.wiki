@@ -113,7 +113,6 @@ The methods are named
 
 ''TODO'': There should be <code>get(idx)</code> calls in addition to the previous methods, with negative indexes counting backwards.
 
-
 ==== Transform ====
 
 There are methods to tranform (or shift) from one form to another form. Most of them only change form and keep the same type, but some also change the type. They are more commonly called cast operators in other programming languages.
@@ -129,6 +128,8 @@ Formatters for ustrings (second levels are aliases)
 
 * … same as methods for strings, except they has an "u" attached
 
+''TODO'': Add description of type and reverse.
+
 ; <code>asNumber()</code>
 : Make a transform process to get the string as number.
 : Aliases:''number''
@@ -136,38 +137,41 @@ Formatters for ustrings (second levels are aliases)
 : Make a transform process to get the number as string.
 : Aliases: ''string''
 ; <code>asUpper()</code>
-: shift all characters from lower case to upper case
+: Make a transform process to get the string as upper case
 : Aliases: ''upper'', ''asUC'', ''uc''
 ; <code>asLower()</code>
-: shift all characters from upper case to lower case
+: Make a transform process to get the string as lower case
 : Aliases: ''lower'', ''asLC'', ''lc''
 ; <code>asUpperFirst()</code>
-: shift first character from lower case to upper case
+: Make a transform process to get the string with first char as upper case
 : Aliases: ''upperfirst'', ''asUCFirst'', ''asUCfirst'', ''ucfirst''
 ; <code>asLowerFirst()</code>
-: shift first character from upper case to lower case
+: Make a transform process to get the string with first char as lower case
 : Aliases: ''lowerfirst'', ''asLCFirst'', ''asLCfirst'', ''lcfirst''
 ; <code>asNFC()</code>
-: transform unicode string into Normalized Form C
+: Make a transform process to get the Unicode string as Normalized Form "C"
 : Aliases: ''nfc''
 ; <code>asNFD()</code>
-: transform unicode string into Normalized Form C
+: Make a transform process to get the Unicode string as Normalized Form "D"
 : Aliases:''nfd''
 ; <code>asInteger()</code>
-: extract the integer part from the number
+: Make a transform process to get the integer part of the number
 : Aliases: ''integer''
 ; <code>asFraction()</code>
-: extract the fraction part from the number
+: Make a transform process to get the fraction part of the number
 : Aliases: ''fraction''
 ; <code>asRound()</code>
-: round the number to an integer
+: Make a transform process to get the rounded number
 : Aliases: ''round''
 ; <code>asFloor()</code>
-: round the number down to the closest integer
+: Make a transform process to get the next lower number
 : Aliases: ''floor''
 ; <code>asCeil()</code>
-: round the number up to the closest integer
+: Make a transform process to get the next higher number
 : Aliases: ''ceil''
+
+==== Condition ====
+
 ; <code>toBeEqual()</code>
 : Make a comparison process to check equality
 : Aliases: ''equal'', ''isEqual'', ''ifEqual''
