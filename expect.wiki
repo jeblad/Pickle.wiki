@@ -1,14 +1,14 @@
 = Expect =
 
-This is a test-lib based on ''expectations'', that is we say what the subject is expected to do. This is slightly different from the typical [https://en.wikipedia.org/wiki/Assertion_(software_development) assertation] style testing libs. Expectations are common in several testing frameworks, but the style implemented has its own quirks to make it work in our environment.
+This is a test-lib based on ''expectations'', that is we say what the subject is expected to do. This is slightly different from the typical [https://en.wikipedia.org/wiki/Assertion_(software_development) assertion] style testing libs. Expectations are common in several testing frameworks, but the style implemented has its own quirks to make it work in our environment.
 
-The main difference is that an assertion says whats wrong and stops executing, but an expectation says whats right and continue execution. In addition there are some magic behind the scenes to allow the subjects and expectations to be set up for repeated testing.
+The main difference is that an assertion says whats wrong and stops executing, but an expectation says what is right and continue execution. In addition there are some magic behind the scenes to allow the subjects and expectations to be set up for repeated testing.
 
 == Core idea ==
 
-There are three access functions; <code>subject()</code>, <code>expect()</code>, and <code>reports()</code>. They all act as accessors to several internal structures, but in particular the first two act as accessors to a [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua Adapt.lua] object. The first two also has their own stacks for storing objects assigned to them. That makes it possible to keep subjects and expectations for later testing, and especially to set up partial fixtures for repeated testing.
+There are three access functions; <code>subject()</code>, <code>expect()</code>, and <code>reports()</code>. They all act as accessors to several internal structures, but in particular the first two acts as accessors to a [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua Adapt.lua] object. The first two also has their own stacks for storing objects assigned to them. That makes it possible to keep subjects and expectations for later testing, and especially to set up partial fixtures for repeated testing.
 
-The call <code>expect()</code> is implemented as a variation of ''Adapt'', where the variation allows calling this with any argument. This variation defines a test value giveven as an explicit argument, and run conditions against this value. We may say this is the closest we have to a plain assertion.
+The call <code>expect()</code> is implemented as a variation of ''Adapt'', where the variation allows calling this with any argument. This variation defines a test value given as an explicit argument, and run conditions against this value. We may say this is the closest we have to a plain assertion.
 
 This call has a twin <code>subject()</code> which is nearly identical, but it is automatically set within calls to <code>describe()</code>, <code>context()</code>, and <code>it()</code> to be the same as the ''subject'' argument. As the state of the ''subject'' argument changes, so will the outcome of the <code>subject()</code> change.
 
@@ -35,19 +35,29 @@ It is also possible to set the testee as a temporal, by instead use a call synta
 
 ''Note'': Testing are done on the object returned from the library, and if that object maintain a state, then it will be retained from call to call. We may say that we are testing a specific instance of the object and not the library. This can lead to bogus tests, so be careful!
 
-''TODO'': Verify this!
-In its simple form it is already ready for testing. The instance from the submerges in the <code>subject = require 'foo'</code> line and emerges in the <code>conditions</code> structure. Because that is available through <code>subject</code> and <code>expect</code> we can add simple tests like
+In its simple form it is already ready for testing. The instance form submerges in the <code>subject = require 'foo'</code> line, and emerges in the ''conditions'' methods for <code>expect</code>. Because that is available through <code>subject</code> and <code>expect</code> we can add simple tests like
 
   subject = require 'foo'
-  subject :bar() :toBe( 'baz' )
+  subject
+    :bar() -- the 'bar' call is redirected
+    :toBe( 'baz' ) -- gives true
 
-or in call-style
+or, alternatively
 
-  subject(require 'foo') :toBe( 'baz' )
+  subject = require 'foo'
+  expect
+    :bar() -- the 'bar' call is redirected
+    :toBe( 'baz' ) -- gives true
 
-The final <code>toBe( 'baz' )</code> does a little magic, it sets the opposite value of the initial access method. If the initial access method is <code>subject</code> then it sets the temporal expect, if it is <code>expect</code> then it sets the temporal subject. It will not push the value on the subject or expect stacks.
+or, in call-style
 
-Note in particular that these gives the same result (here the testee is not a required library and is defined inline)
+  subject(require 'foo') 
+    :bar() -- the 'bar' call is redirected
+    :toBe( 'baz' ) -- gives true
+
+The final <code>toBe( 'baz' )</code> does a little magic, it uses the opposite value of the initial access method. If the initial access method is <code>subject</code> then it sets the temporal expect, if it is <code>expect</code> then it sets the temporal subject. It will not push the value on the subject or expect stacks.
+
+Note in particular that the following gives the same result (here the testee <code>'a'</code> is not a required library and is defined inline)
 
   subject = 'a'
   expect :toBe( 'a' ) -- gives true
@@ -59,7 +69,6 @@ this is also the same
   expect = 'a'
   subject :toBeSame() -- gives true
   expect :toBeSame() -- gives true
-  condition :toBeSame() -- gives true
 
 The results from the tests are accessible through <code>reports</code>. In a Mediawiki-context the reports can be shown by calling <code>mw.log</code>
 
@@ -68,115 +77,111 @@ The results from the tests are accessible through <code>reports</code>. In a Med
 
 == Library ==
 
-Preprocesses or conditioners are those methods that are run before the similarity test, which is our idea of what is a correct answer. After the similarity tests there are additional postprocesses to transform the test into our final outcome. That makes it possible to do a positive identification of a state and then negate that state, which is often easier to do than to test for the negative outcome.
+Picks and transforms are pre-processes to run before the condition (tests for similarity), which is our idea of what is a correct answer. After the tests there are additional post-processes to transform the test into our final outcome. That makes it possible to do a positive identification of a state and then negate that state, which is often easier to do than to test for the negative outcome itself.
 
-Preprocesses can be attached to both subjects and expectations, which gives slightly different testing styles. If the chain is started by <code>subject</code> then the preprocesses attach to the subject, while if it starts with <code>expect</code> then the preprocesses attach to the expectation. It is possible to start attaching to one of them and then shift to the other one. 
+Pre-processes can be attached to both subjects and expectations, which gives slightly different testing styles. If the chain is started by <code>subject</code> then the pre-processes attach to the subject, while if it starts with <code>expect</code> then the pre-processes attach to the expectation. It is possible to start attaching to one of them and then shift to the other one. 
 
 === Picks ===
 
-Functions may return multiple values, and there are a number of methods to extract a specific value. Typical use is like
+Functions and methods may return multiple values, and there are a number of methods to extract a specific value from a list of values.
 
-  expect('a', 'b', 'c') :first() :toBe('a') -- gives true
-  expect('a', 'b', 'c') :second() :toBe('a') -- gives false
+A few examples on methods for picking values
 
-The methods are named
+  expect('a', 'b', 'c') :first() -- gives 'a'
+  expect('a', 'b', 'c') :second() -- gives 'b'
+
+''TODO'': It should be possible to give an optional type argument to the methods.
+
+''TODO'': There should be additional <code>get(idx)</code> calls, with negative indexes counting backwards.
 
 ==== adapt:first ====
 
-  first()
+  :first()
 
 Make a pick for the first element in the returned list.
 
 ==== adapt:second ====
 
-  second()
+  :second()
 
 Make a pick for the second element in the returned list.
 
 ==== adapt:third ====
 
-  third()
+  :third()
 
 Make a pick for the third element in the returned list.
 
 ==== adapt:fourth ====
 
-  fourth()
+  :fourth()
 
 Make a pick for the fourth element in the returned list.
 
 ==== adapt:fifth ====
 
-  fifth()
+  :fifth()
 
 Make a pick for the fifth element in the returned list.
 
 ==== adapt:sixth ====
 
-  sixth()
+  :sixth()
 
 Make a pick for the sixth element in the returned list.
 
 ==== adapt:seventh ====
 
-  seventh()
+  :seventh()
 
 Make a pick for the seventh element in the returned list.
 
 ==== adapt:eight ====
 
-  eight()
+  :eight()
 
 Make a pick for the eight element in the returned list.
 
 ==== adapt:ninth ====
 
-  ninth()
+  :ninth()
 
 Make a pick for the ninth element in the returned list.
 
 ==== adapt:tenth ====
 
-  tenth()
+  :tenth()
 
 Make a pick for the tenth element in the returned list.
 
 ==== adapt:eleventh ====
 
-  eleventh()
+  :eleventh()
 
 Make a pick for the eleventh element in the returned list.
 
 ==== adapt:twelfth ====
 
-  twelfth()
+  :twelfth()
 
 Make a pick for the twelfth element in the returned list.
 
-''TODO'': It should be possible to give an optional type argument to the previous methods.
+=== Transforms ===
 
-''TODO'': There should be <code>get(idx)</code> calls in addition to the previous methods, with negative indexes counting backwards.
-
-=== Transform ===
-
-There are methods to tranform (or shift) from one form to another form. Most of them only change form and keep the same type, but some also change the type. They are more commonly called cast operators in other programming languages.
+There are methods to transform (or shift) from one form to another form. Most of them only change form and keep the same type, but some also change the type. They are more commonly called cast operators in other programming languages.
 
 A few examples on methods for casting types between strings and numbers
 
   subject( '42' ) :asNumber() :toBe( 42 )
   subject( 42 ) :asString() :toBe( '42' )
 
-''TODO'': There should be methods for casting types between strings and localized numbers.
-
-Formatters for ustrings (second levels are aliases)
-
-* … same as methods for strings, except they has an "u" attached
+''TODO'': There should be methods for casting types between strings and localized numbers and dates.
 
 ''TODO'': Add description of type and reverse.
 
 ==== adapt:asNumber ====
 
-  asNumber()
+  :asNumber()
 
 Make a transform process to get the string as number.
 
@@ -184,7 +189,7 @@ Aliases:''number''
 
 ==== adapt:asString ====
 
-  asString()
+  :asString()
 
 Make a transform process to get the number as string.
 
@@ -192,186 +197,227 @@ Aliases: ''string''
 
 ==== adapt:asUpper ====
 
-  asUpper()
+  :asUpper()
 
-Make a transform process to get the string as upper case
+Make a transform process to get the string as upper case.
 
 Aliases: ''upper'', ''asUC'', ''uc''
 
 ==== adapt:asLower ====
 
-  asLower()
+  :asLower()
 
-Make a transform process to get the string as lower case
+Make a transform process to get the string as lower case.
 
 Aliases: ''lower'', ''asLC'', ''lc''
 
 ==== adapt:asUpperFirst ====
 
-  asUpperFirst()
+  :asUpperFirst()
 
-Make a transform process to get the string with first char as upper case
+Make a transform process to get the string with first char as upper case.
 
 Aliases: ''upperfirst'', ''asUCFirst'', ''asUCfirst'', ''ucfirst''
 
 ==== adapt:asLowerFirst ====
 
-  asLowerFirst()
+  :asLowerFirst()
 
-Make a transform process to get the string with first char as lower case
+Make a transform process to get the string with first char as lower case.
 
 Aliases: ''lowerfirst'', ''asLCFirst'', ''asLCfirst'', ''lcfirst''
 
+==== adapt:asUUpper ====
+
+  :asUUpper()
+
+Make a transform process to get the Unicode string as upper case.
+
+Aliases: ''uupper'', ''asUUC'', ''uuc''
+
+==== adapt:asULower ====
+
+  :asULower()
+
+Make a transform process to get the Unicode string as lower case.
+
+Aliases: ''ulower'', ''asULC'', ''ulc''
+
+==== adapt:asUUpperFirst ====
+
+  :asUUpperFirst()
+
+Make a transform process to get the Unicode string with first char as upper case.
+
+Aliases: ''uupperfirst'', ''asUUCFirst'', ''asUUCfirst'', ''uucfirst''
+
+==== adapt:asULowerFirst ====
+
+  :asULowerFirst()
+
+Make a transform process to get the Unicode string with first char as lower case.
+
+Aliases: ''ulowerfirst'', ''asULCFirst'', ''asULCfirst'', ''ulcfirst''
+
 ==== adapt:asNFC ====
 
-  asNFC()
+  :asNFC()
 
-Make a transform process to get the Unicode string as Normalized Form "C"
+Make a transform process to get the Unicode string as Normalized Form "C".
 
 Aliases: ''nfc''
 
 ==== adapt:asNFD ====
 
-  asNFD()
+  :asNFD()
 
-Make a transform process to get the Unicode string as Normalized Form "D"
+Make a transform process to get the Unicode string as Normalized Form "D".
 
 Aliases:''nfd''
 
 ==== adapt:asInteger ====
 
-  asInteger()
+  :asInteger()
 
-Make a transform process to get the integer part of the number
+Make a transform process to get the integer part of the number.
 
 Aliases: ''integer''
 
 ==== adapt:asFraction ====
 
-  asFraction()
+  :asFraction()
 
-Make a transform process to get the fraction part of the number
+Make a transform process to get the fraction part of the number.
 
 Aliases: ''fraction''
 
 ==== adapt:asRound ====
 
-  asRound()
+  :asRound()
 
-Make a transform process to get the rounded number
+Make a transform process to get the rounded number.
 
 Aliases: ''round''
 
 ==== adapt:asFloor ====
 
-  asFloor()
+  :asFloor()
 
-Make a transform process to get the next lower number
+Make a transform process to get the next lower number.
 
 Aliases: ''floor''
 
 ==== adapt:asCeil ====
 
-  asCeil()
+  :asCeil()
 
-Make a transform process to get the next higher number
+Make a transform process to get the next higher number.
 
 Aliases: ''ceil''
 
-=== Condition ===
+=== Conditions ===
+
+There are methods to test for specific conditions. They can take their values from ''subject'' and ''expect'', or given explicit values. First value masquerades as subject unless already found, while second value masquerade as expect unless already found. Found values are not counted on the argument list, so found subject would give expect as first value.
+
+''TODO'': Verify this.
+A few examples on methods for conditions
+
+  subject = '42'
+  expect :toBeEqual( '42' )
+  expect( 42 ) :toBeEqual()
 
 ==== adapt:toBeEqual ====
 
-  toBeEqual()
+  :toBeEqual()
 
-Make a comparison process to check equality
+Make a comparison process to check equality.
 
 Aliases: ''equal'', ''isEqual'', ''ifEqual''
 
 ==== adapt:toBeBooleanEqual ====
 
-  toBeBooleanEqual()
+  :toBeBooleanEqual()
 
-Make a comparison process to check boolean equality
+Make a comparison process to check boolean equality.
 
 Aliases: ''booleanequal'', ''isBooleanEqual'', ''ifBooleanEqual''
 
 ==== adapt:toBeStrictEqual ====
 
-  toBeStrictEqual()
+  :toBeStrictEqual()
 
-Make a comparison process to check strict equality
+Make a comparison process to check strict equality.
 
 Aliases: ''strictequal'', ''isStrictEqual'', ''ifStrictEqual''
 
 ==== adapt:toBeSame ====
 
-  toBeSame()
+  :toBeSame()
 
-Make a comparison process to check similarity
+Make a comparison process to check similarity.
 
 Aliases: ''same'', ''isSame'', ''ifSame''
 
 ==== adapt:toBeDeepEqual ====
 
-  toBeDeepEqual()
+  :toBeDeepEqual()
 
-Make a comparison process to check deep equality
+Make a comparison process to check deep equality.
 
 Aliases: ''deepequal'', ''isDeepEqual'', ''ifDeepEqual''
 
 ==== adapt:toBeContained ====
 
-  toBeContained()
+  :toBeContained()
 
-Make a comparison process to check if first is contained in second
+Make a comparison process to check if first is contained in second.
 
 Aliases: ''contained'', ''isContained'', ''ifContained''
 
 ==== adapt:toBeLesserThan ====
 
-  toBeLesserThan()
+  :toBeLesserThan()
 
-Make a comparison process to check if first is strict lesser than second
+Make a comparison process to check if first is strict lesser than second.
 
 Aliases: ''lesser'', ''lt'', ''toBeLesser'', ''toBeLT'', ''isLesser'', ''isLT'', ''ifLesser'', ''ifLT''
 
 ==== adapt:toBeGreaterThan ====
 
-  toBeGreaterThan()
+  :toBeGreaterThan()
 
-Make a comparison process to check if first is strict greater than second
+Make a comparison process to check if first is strict greater than second.
 
 Aliases: ''greater'', ''gt'', ''toBeGreater'', ''toBeGT'', ''isGreater'', ''isGT'', ''ifGreater'', ''ifGT''
 
 ==== adapt:toBeLesserOrEqual ====
 
-  toBeLesserOrEqual()
+  :toBeLesserOrEqual()
 
-Make a comparison process to check if first is lesser or equal than second
+Make a comparison process to check if first is lesser or equal than second.
 
 Aliases: ''lesserOrEqual'', ''le'', ''toBeLE'', ''isLesserOrEqual'', ''isLE'', ''ifLesserOrEqual'', ''ifLE''
 
 ==== adapt:toBeGreaterOrEqual ====
 
-  toBeGreaterOrEqual()
+  :toBeGreaterOrEqual()
 
-Make a comparison process to check if first is strict greater or equal than second
+Make a comparison process to check if first is strict greater or equal than second.
 
 Aliases: ''greaterOrEqual'', ''ge'', ''toBeGE'', ''isGreaterOrEqual'', ''isGE'', ''ifGreaterOrEqual'', ''ifGE''
 
 ==== adapt:toBeMatch ====
 
-  toBeMatch()
+  :toBeMatch()
 
-Make a comparison process to check if first is a match in second
+Make a comparison process to check if first is a match in second.
 
 Aliases: ''match'', ''isMatch'', ''ifMatch''
 
 ==== adapt:toBeUMatch ====
 
-  toBeUMatch()
+  :toBeUMatch()
 
-Make a comparison process to check if first is an Unicode match in second
+Make a comparison process to check if first is an Unicode match in second.
 
 Aliases: ''umatch'', ''isUMatch'', ''ifUMatch''
