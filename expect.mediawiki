@@ -4,6 +4,8 @@ This is a test-lib based on ''expectations'', that is we say what the subject is
 
 The main difference is that an assertion says whats wrong and stops executing, but an expectation says what is right and continue execution. In addition there are some magic behind the scenes to allow the subjects and expectations to be set up for repeated testing.
 
+It will also create way better error messages than the usual assert-style testing, and in this respect it is more like [https://en.wikipedia.org/wiki/Hamcrest Hamcrest] frameworks. 
+
 == Core idea ==
 
 There are three access functions; <code>subject()</code>, <code>expect()</code>, and <code>reports()</code>. They all act as accessors to several internal structures, but in particular the first two acts as accessors to a [https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua Adapt.lua] object. The first two also has their own stacks for storing objects assigned to them. That makes it possible to keep subjects and expectations for later testing, and especially to set up partial fixtures for repeated testing.
