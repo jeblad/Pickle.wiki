@@ -1,4 +1,4 @@
-=VScode extension==
+=VScode extension=
 
 To ease the development several extensions were in use.
 
