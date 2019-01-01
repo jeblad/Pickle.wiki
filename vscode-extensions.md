@@ -13,7 +13,7 @@ The extensions used during development
 * [https://marketplace.visualstudio.com/items?itemName=ms-vscode.jscs JSCS Linting] <code>ext install ms-vscode.jscs</code>
 * [https://marketplace.visualstudio.com/items?itemName=keyring.Lua Lua] <code>ext install keyring.Lua</code>
 * [https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint markdownlint] <code>ext install DavidAnson.vscode-markdownlint</code>
-* [https://marketplace.visualstudio.com/items?itemName=kasik96.format-indent PHP Code Format] <code>ext install kasik96.format-indent</code>
+* [https://marketplace.visualstudio.com/items?itemName=kasik96.format-indent PHP Code Format] <code>ext install kasik96.format-indent</code> (discontinued?)
 * [https://marketplace.visualstudio.com/items?itemName=felixfbecker.php-debug PHP Debug] <code>ext install felixfbecker.php-debug</code>
 * [https://marketplace.visualstudio.com/items?itemName=HvyIndustries.crane PHP Intellisense - Crane] <code>ext install HvyIndustries.crane</code>
 * [https://marketplace.visualstudio.com/items?itemName=linyang95.php-symbols PHP Symbols] <code>ext install linyang95.php-symbols</code>
