@@ -4,7 +4,8 @@ Welcome to the Pickle wiki!
 
 List is in prioritized order, not in execution order
 - [ ] Create an extension for the code
-  - [ ] Add proper localization through Translatewiki ([translatewiki](translatewiki)) and additional code ([extractor](../tree/master/includes/LuaLibrary/lua/pure/picklelib/extractor), [translator](../tree/master/includes/LuaLibrary/lua/pure/picklelib/translator))
+  - [X] Add proper localization through Translatewiki ([translatewiki](translatewiki))
+  - [ ] … and additional code ([extractor](../tree/master/includes/LuaLibrary/lua/pure/picklelib/extractor), [translator](../tree/master/includes/LuaLibrary/lua/pure/picklelib/translator)) for localizing tests
   - [ ] Create a gadget to rerun the tests when a user develop code ([Console](../tree/master/includes/Console))
   - [ ] Create a parser function to invoke a set of test "files" (pages)
 - [ ] Refactor existing code from prototype to production
