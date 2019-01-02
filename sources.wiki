@@ -15,9 +15,9 @@ Various sources used during the development. This list is only a starting point 
 
 ==Literature==
 
-* Chelimsky, David; Astels, Dave; Dennis, Zach; Hellesøy, Aslak; Helmkamp, Bryan; North, Dan; ''The RSpec Book: Behaviour-Driven Development with RSpec, Cucumber, and Friends'' ISBN: 978-1-934356-37-1 [http://shop.oreilly.com/product/9781934356371.do]
-* Watson, A. H., & McCabe, T. J. (1996). Structured Testing: A Testing Methodology Using the Cyclomatic Complexity Metric (NIST Special Publication 500-235).[http://www.mccabe.com/pdf/mccabe-nist235r.pdf]
-* Rosenberg, L., Hammer, T., Shaw, J. (1998). Software Metrics and Reliability (Proceedings of IEEE International Symposium on Software Reliability Engineering).[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.104.4041&rep=rep1&type=pdf]
+* Chelimsky, David; Astels, Dave; Dennis, Zach; Hellesøy, Aslak; Helmkamp, Bryan; North, Dan; ''The RSpec Book: Behaviour-Driven Development with RSpec, Cucumber, and Friends'' ISBN: 978-1-934356-37-1 ([http://shop.oreilly.com/product/9781934356371.do download])
+* Watson, A. H., & McCabe, T. J. (1996). Structured Testing: A Testing Methodology Using the Cyclomatic Complexity Metric (NIST Special Publication 500-235). ([http://www.mccabe.com/pdf/mccabe-nist235r.pdf download])
+* Rosenberg, L., Hammer, T., Shaw, J. (1998). Software Metrics and Reliability (Proceedings of IEEE International Symposium on Software Reliability Engineering). ([http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.104.4041&rep=rep1&type=pdf download])
 
 ==External links==
 
