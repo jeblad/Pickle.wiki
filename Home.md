@@ -5,7 +5,7 @@ Welcome to the Pickle wiki!
 List is in prioritized order, not in execution order
 - [ ] Create an extension for the code
   - [ ] Add proper localization through Translatewiki ([translatewiki](translatewiki))
-  - [ ] Create a gadget to rerun the tests when a user develop code
+  - [ ] Create a gadget to rerun the tests when a user develop code ([console](../includes/console))
   - [ ] Create a parser function to invoke a set of test "files" (pages)
 - [ ] Refactor existing code from prototype to production
   - [ ] Cleanup construction of methods
