@@ -18,14 +18,17 @@ List is in prioritized order, not in execution order
 - [ ] If time permits, add functionality for coarse coverage
   - [ ] Add injection of spies (monkey patching) on all methods on whole tables
   - [ ] Add some kind of visualization (list) of non-tested methods
-;Progress
+
+# Progress
+
 - [ ] Create tracking categories for modules with and without tests (manual tracking of test coverage over modules, not internal coverage inside modules)
   - [ ] first implementation, use a template with <code>ifexist</code>
   - [ ] later implementation, use content model and track those modules that has functions, and then identify according to title scheme
 
 # Socializing
-- Maintain a list of non-techie updates of [[mw:Help:Pickle/Rollout]] (all major changes)
-- At startup add a note at the biggest wikimedia projects' community portals about existence of the [[mw:Help:Pickle|Pickle project]]
-- Mark introduction and core pages at [[mw:Help:Pickle]] for translation as early as possible, these pages gives a lot of necessary information
-- Write a monthly newsletter for the wikitech mailing list, mostly about technical progress
-- Write a non-techie newsletter for the biggest wikimedia projects' community portals when the extension has the first on-wiki running tests for the examples (that is the extension is functional) and then make it monthly
+
+- [ ] Maintain a list of non-techie updates of [[mw:Help:Pickle/Rollout]] (all major changes)
+- [ ] At startup add a note at the biggest wikimedia projects' community portals about existence of the [[mw:Help:Pickle|Pickle project]]
+- [ ] Mark introduction and core pages at [[mw:Help:Pickle]] for translation as early as possible, these pages gives a lot of necessary information
+- [ ] Write a monthly newsletter for the wikitech mailing list, mostly about technical progress
+- [ ] Write a non-techie newsletter for the biggest wikimedia projects' community portals when the extension has the first on-wiki running tests for the examples (that is the extension is functional) and then make it monthly
