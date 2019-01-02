@@ -1,6 +1,8 @@
 = Test anything protocol =
 
-Test reports that are detected as [https://en.wikipedia.org/wiki/Test_Anything_Protocol Test Anything Protocol] (TAP) will be analyzed and transformed into the short tokens used by the extension. The initial subsystem will handle TAP version 13 and some previous versions. If the text fails to be interpreted as a valid TAP report the text will not be processed but used ''as is''. A valid report does not imply that the report is actually parsed correctly, but that some markers exists.
+Test reports that are detected as [https://en.wikipedia.org/wiki/Test_Anything_Protocol Test Anything Protocol] (TAP) will be analyzed and transformed into the short tokens used by the extension. The initial subsystem will handle TAP version 13 and some previous versions. If the text fails to be interpreted as a valid TAP report the text will not be processed but used ''as is''. A valid report does not imply that the report is actually parsed correctly, but that some specific markers exists.
+
+Pickle will not recreate the test fixture for each run, thus tests will only progress until the first failure. Progressing beyond the first failure imply recreating the test fixture, which puts a much larger load on the system. 
 
 Parsing Test anything protocol are done in [https://github.com/jeblad/Pickle/tree/master/includes/TAP Github: jeblad/Pickle/includes/TAP].
 
