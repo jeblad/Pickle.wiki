@@ -1,6 +1,6 @@
 This page lists some notes and examples about the prototype, and the concept as such.
 
-Code from initial concept is at [https://no.wikipedia.org/wiki/User:Jeblad/Module:BDD w:no:User:Jeblad/Module:BDD], with a backup at [https://keybase.io/blog/encrypted-git-for-everyone keybase://team/wm_bdd/bdd], and is now reimplemented as [https://github.com/jeblad/Pickle Github:jeblad/Pickle].
+Code from initial concept is at [https://no.wikipedia.org/wiki/User:Jeblad/Module:BDD w:no:User:Jeblad/Module:BDD], with a backup at <code>keybase://team/wm_bdd/bdd</code>[https://keybase.io/blog/encrypted-git-for-everyone], and is now reimplemented as [https://github.com/jeblad/Pickle Github:jeblad/Pickle].
 
 == Import of module under test ==
 
