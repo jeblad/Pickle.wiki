@@ -4,24 +4,24 @@ Welcome to the Pickle wiki!
 
 List is in prioritized order, not in execution order
 - [ ] Create an extension for the code
- - [ ] Add proper localization through Translatewiki
- - [ ] Create a gadget to rerun the tests when a user develop code
- - [ ] Create a parser function to invoke a set of test "files" (pages)
+  - [ ] Add proper localization through Translatewiki
+  - [ ] Create a gadget to rerun the tests when a user develop code
+  - [ ] Create a parser function to invoke a set of test "files" (pages)
 - [ ] Refactor existing code from prototype to production
- - [ ] Cleanup construction of methods
- - [ ] Shift to use table-style objects instead of closures
- - [ ] Solidify the code (add checks for sane data)
+  - [ ] Cleanup construction of methods
+  - [ ] Shift to use table-style objects instead of closures
+  - [ ] Solidify the code (add checks for sane data)
 - [ ] Add assert-style tests ("Busted") in addition to the present expect-style tests ("Rspec")
 - [ ] Add setup and teardown
- - [ ] Add stacks for the callbacks
+  - [ ] Add stacks for the callbacks
 - [ ] Add methods for passing data to ''describe'', ''context'' and ''it''
 - [ ] If time permits, add functionality for coarse coverage
- - [ ] Add injection of spies (monkey patching) on all methods on whole tables
- - [ ] Add some kind of visualization (list) of non-tested methods
+  - [ ] Add injection of spies (monkey patching) on all methods on whole tables
+  - [ ] Add some kind of visualization (list) of non-tested methods
 ;Progress
 - [ ] Create tracking categories for modules with and without tests (manual tracking of test coverage over modules, not internal coverage inside modules)
- - [ ] first implementation, use a template with <code>ifexist</code>
- - [ ] later implementation, use content model and track those modules that has functions, and then identify according to title scheme
+  - [ ] first implementation, use a template with <code>ifexist</code>
+  - [ ] later implementation, use content model and track those modules that has functions, and then identify according to title scheme
 
 # Socializing
 - Maintain a list of non-techie updates of [[mw:Help:Pickle/Rollout]] (all major changes)
