@@ -11,13 +11,13 @@ Use ''Category tree intersection'' to do further drill-down, for example «[http
 == Items ==
 
 ; Templates
-* [https://wikidata.org/wiki/Q24265477 Q24265477]
-* [https://wikidata.org/wiki/Q24265631 Q24265631]
-* [https://wikidata.org/wiki/Q24265627 Q24265627]
+* [https://wikidata.org/wiki/Q24265477 Template:Categorize base module]
+* [https://wikidata.org/wiki/Q24265631 Template:Categorize base module with test cases]
+* [https://wikidata.org/wiki/Q24265627 Template:Categorize base module with documentation]
 ; Categories
-* [https://wikidata.org/wiki/Q24265479 Q24265479]
-* [https://wikidata.org/wiki/Q24265191 Q24265191]
-* [https://wikidata.org/wiki/Q24265767 Q24265767]
+* [https://wikidata.org/wiki/Q24265479 Category:Base modules]
+* [https://wikidata.org/wiki/Q24265191 Category:Base modules with test cases]
+* [https://wikidata.org/wiki/Q24265767 Category:Base modules with documentation]
 
 == Categories ==
 
@@ -27,17 +27,35 @@ Use ''Category tree intersection'' to do further drill-down, for example «[http
 !Documentation
 !Testcases
 |-
-| [[w:da:|dawiki]] || [[w:da:Category:Grundmoduler|Grundmoduler]] || [[w:da:Category:Grundmoduler med dokumentation|Grundmoduler med dokumentation]] || [[w:da:Category:Grundmoduler med testtilfælder|Grundmoduler med testtilfælder]]
+| [https://da.wikipedia.org dawiki]
+| [https://da.wikipedia.org/wiki/Category:Grundmoduler Grundmoduler]
+| [https://da.wikipedia.org/wiki/Category:Grundmoduler_med_dokumentation Grundmoduler med dokumentation]
+| [https://da.wikipedia.org/wiki/Category:Grundmoduler med testtilfælder Grundmoduler med testtilfælder]
 |-
-| [[w:de:|dewiki]] || ? || [[w:de:Kategorie:Wikipedia:Lua/Modul/Dokumentation|Wikipedia:Lua/Modul/Dokumentation]] || [[w:de:Kategorie:Wikipedia:Lua/Modul/Testseite|Wikipedia:Lua/Modul/Testseite]]
+| [https://de.wikipedia.org dewiki]
+| ?
+| [https://de.wikipedia.org/wiki/Kategorie:Wikipedia:Lua/Modul/Dokumentation Wikipedia:Lua/Modul/Dokumentation]
+| [https://de.wikipedia.org/wiki/Kategorie:Wikipedia:Lua/Modul/Testseite Wikipedia:Lua/Modul/Testseite]
 |-
-| [[w:en:|enwiki]] || [[w:en:Category:Base modules|Base modules]] || [[w:en:Category:Base modules with documentation|Base modules with documentation]] || [[w:en:Category:Base modules with test cases|Base modules with test cases]]
+| [https://en.wikipedia.org enwiki]
+| [https://en.wikipedia.org/wiki/Category:Base_modules Base modules]
+| [https://en.wikipedia.org/wiki/Category:Base_modules_with_documentation Base modules with documentation]
+| [https://en.wikipedia.org/wiki/Category:Base_modules_with_test_cases Base modules with test cases]
 |-
-| [[w:no:|nowiki]] || [[w:no:Category:Grunnmoduler|Grunnmoduler]] || [[w:no:Category:Grunnmoduler med dokumentasjon|Grunnmoduler med dokumentasjon]] || [[w:no:Category:Grunnmoduler med testtilfeller|Grunnmoduler med testtilfeller]]
+| [https://no.wikipedia.org nowiki]
+| [https://no.wikipedia.org/wiki/Category:Grunnmoduler Grunnmoduler]
+| [https://no.wikipedia.org/wiki/Category:Grunnmoduler_med_dokumentasjon Grunnmoduler med dokumentasjon]
+| [https://no.wikipedia.org/wiki/Category:Grunnmoduler_med_testtilfeller Grunnmoduler med testtilfeller]
 |-
-| [[w:nn:|nnwiki]] || [[w:nn:Category:Grunnmodular|Grunnmodular]] || [[w:nn:Category:Grunnmodular med dokumentasjon|Grunnmodular med dokumentasjon]] || [[w:nn:Category:Grunnmodular med testtilfeller|Grunnmodular med testtilfeller]]
+| [https://nn.wikipedia.org nnwiki]
+| [https://nn.wikipedia.org/wiki/Category:Grunnmodular Grunnmodular]
+| [https://nn.wikipedia.org/wiki/Category:Grunnmodular_med_dokumentasjon Grunnmodular med dokumentasjon]
+| [https://nn.wikipedia.org/wiki/Category:Grunnmodular_med_testtilfeller Grunnmodular med testtilfeller]
 |-
-| [[w:sv:|svwiki]] || [[w:sv:Category:Basmoduler|Basmoduler]] || [[w:sv:Category:Basmoduler med dokumentation|Basmoduler med dokumentation]] || [[w:sv:Category:Basmoduler med testfall|Basmoduler med testfall]]
+| [https://sv.wikipedia.org svwiki]
+| [https://sv.wikipedia.org/wiki/Category:Basmoduler Basmoduler]
+| [https://sv.wikipedia.org/wiki/Category:Basmoduler_med_dokumentation Basmoduler med dokumentation]
+| [https://sv.wikipedia.org/wiki/Category:Basmoduler_med_testfall Basmoduler med testfall]
 |}
 
 == Norwegian (bokmål) Wikipedia ==
