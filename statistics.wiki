@@ -58,7 +58,11 @@ Use ''Category tree intersection'' to do further drill-down, for example «[http
 | [https://sv.wikipedia.org/wiki/Category:Basmoduler_med_testfall Basmoduler med testfall]
 |}
 
-== Norwegian (bokmål) Wikipedia ==
+== Numbers ==
+
+Unfortunately numbers for only a single site was available.
+
+=== Norwegian (bokmål) Wikipedia ===
 
 {|class="wikitable"
 ! colspan="6" | nowiki
