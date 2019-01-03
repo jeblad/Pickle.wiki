@@ -1,0 +1,54 @@
+= Statistics =
+
+This is a page to track some categories and log their size. This is used to create indicators for impact on the different projects.
+
+To get numbers for base modules and the documentation and test cases, templates are added to the system messages <code>scribunto-doc-page-show</code> and <code>scribunto-doc-page-does-not-exist</code>. The templates will add the module to the actual categories, and then intersections can be made on those categories to get the actual numbers.
+
+At nowiki those templates are [https://no.wikipedia.org/wiki/Template:Grunnmoduler w:no:grunnmoduler] (base modules), [https://no.wikipedia.org/wiki/Template:Grunnmoduler_med_dokumentasjon w:no:grunnmoduler med dokumentasjon] (base modules with documentation), and [https://no.wikipedia.org/wiki/Template:Grunnmoduler_med_testtilfeller w:no:grunnmoduler med testtilfeller] (base modules with test cases).
+
+Use ''Category tree intersection'' to do further drill-down, for example «[http://tools.wmflabs.org/catscan3/quick_intersection.php?lang=no&project=wikipedia&cats=Grunnmoduler+med+testtilfeller%0D%0AGrunnmoduler+med+dokumentasjon&ns=828&depth=4&max=1000&start=0&format=html&callback=&norun&norun wmflabs:catscan3:grunnmoduler med testtilfeller ''and'' grunnmoduler med dokumentasjon]».
+
+== Items ==
+
+; Templates
+* [https://wikidata.org/wiki/Q24265477 Q24265477]
+* [https://wikidata.org/wiki/Q24265631 Q24265631]
+* [https://wikidata.org/wiki/Q24265627 Q24265627]
+; Categories
+* [https://wikidata.org/wiki/Q24265479 Q24265479]
+* [https://wikidata.org/wiki/Q24265191 Q24265191]
+* [https://wikidata.org/wiki/Q24265767 Q24265767]
+
+== Categories ==
+
+{| class="wikitable"
+!Project
+!Modules
+!Documentation
+!Testcases
+|-
+| [[w:da:|dawiki]] || [[w:da:Category:Grundmoduler|Grundmoduler]] || [[w:da:Category:Grundmoduler med dokumentation|Grundmoduler med dokumentation]] || [[w:da:Category:Grundmoduler med testtilfælder|Grundmoduler med testtilfælder]]
+|-
+| [[w:de:|dewiki]] || ? || [[w:de:Kategorie:Wikipedia:Lua/Modul/Dokumentation|Wikipedia:Lua/Modul/Dokumentation]] || [[w:de:Kategorie:Wikipedia:Lua/Modul/Testseite|Wikipedia:Lua/Modul/Testseite]]
+|-
+| [[w:en:|enwiki]] || [[w:en:Category:Base modules|Base modules]] || [[w:en:Category:Base modules with documentation|Base modules with documentation]] || [[w:en:Category:Base modules with test cases|Base modules with test cases]]
+|-
+| [[w:no:|nowiki]] || [[w:no:Category:Grunnmoduler|Grunnmoduler]] || [[w:no:Category:Grunnmoduler med dokumentasjon|Grunnmoduler med dokumentasjon]] || [[w:no:Category:Grunnmoduler med testtilfeller|Grunnmoduler med testtilfeller]]
+|-
+| [[w:nn:|nnwiki]] || [[w:nn:Category:Grunnmodular|Grunnmodular]] || [[w:nn:Category:Grunnmodular med dokumentasjon|Grunnmodular med dokumentasjon]] || [[w:nn:Category:Grunnmodular med testtilfeller|Grunnmodular med testtilfeller]]
+|-
+| [[w:sv:|svwiki]] || [[w:sv:Category:Basmoduler|Basmoduler]] || [[w:sv:Category:Basmoduler med dokumentation|Basmoduler med dokumentation]] || [[w:sv:Category:Basmoduler med testfall|Basmoduler med testfall]]
+|}
+
+== Norwegian (bokmål) Wikipedia ==
+
+{|class="wikitable"
+! colspan="6" | nowiki
+|-
+!Date
+! Modules
+! colspan="2" |Documentation
+! colspan="2" |Testcases
+|-
+| 2016-06-01 || 138 || 98 || 71.0 % || 16 || 11.6 %
+|}
