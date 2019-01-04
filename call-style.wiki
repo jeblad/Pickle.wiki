@@ -25,4 +25,4 @@ or as a list of arguments to a common call
     expect :bar() :toBe("Baz")
   end)
 
-In some cases the parenthesized form can be more readable.
+In some cases the parenthesized form can be more readable and more easilly interpreted as a repeated call.
