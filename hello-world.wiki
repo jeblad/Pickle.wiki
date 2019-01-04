@@ -46,3 +46,7 @@ This form can be further simplified into the following
   describe :subject(require 'Module:Hello World') (function()
     expect :hello() :toBe("Hello")
   end)
+
+== Notes ==
+
+* [[call-style]]
