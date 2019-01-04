@@ -1,0 +1,26 @@
+= Call style =
+
+Lua allows the following form
+
+  local lib = require 'Module:Foo'
+  return describe lib function()
+    expect -- something
+  end
+
+The funny part is <code>return describe lib (function…</code> which seems almost magical. Each call eats one value argument, and it progresses until a statement is found. At that point it stops, but it might restart from the that statement. To make this work the call to the left must generate a new call, typically by defing a <code>__call()</code> meta function. Only one value is eaten at a time, and each time a new call must be made. Because only value arguments are eaten, all arguments that somehow is a statement must be wrapped in parenthesis.
+
+Hidden in the previous is the fact that <code>return</code> is an operator, and thus defines a statement hy itself, so the chaining starts at <code>describe</code>.
+
+Unfortunately the linter does not like this form, and that is why the function is wrapped in parenthesis. The previous must thus be written as
+
+  local lib = require 'Module:Foo'
+  return describe (lib) (function()
+    expect -- something
+  end)
+
+or as a list of arguments to a common call
+
+  local lib = require 'Module:Foo'
+  return describe(lib, function()
+    expect :bar() :toBe("Baz")
+  end)
