@@ -49,4 +49,4 @@ This form can be further simplified into the following
 
 == Notes ==
 
-* [[call-style]]
+* [[call style]]
