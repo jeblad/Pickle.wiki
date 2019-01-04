@@ -1,14 +1,14 @@
 = Hello World =
 
-Given a module ''Hello World'' a few slightly different test sets can be made. The first one use an implicit subject, while the second use an explicit subject.
-
-The module <code>Hello World</code> could be something like the following
+The module ''Hello World'' is a customary small module for familiarizing yourself with a new system. Such a module could be something like the following
 
   local p = {}
   function p.hello()
     return 'Hello'
   end
   return p
+
+A few slightly different test sets can be made. The first one use an implicit subject, while the second use an explicit subject.
 
 == Implicit subject ==
 
