@@ -1,6 +1,6 @@
 = Hello World =
 
-The module ''Hello World'' is a customary small module for familiarizing yourself with a new system. Such a module could be something like the following
+The [[module Hello World]] is a customary small module for familiarizing yourself with a new system. Such a module could be something like the following
 
   local p = {}
   function p.hello()
