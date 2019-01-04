@@ -51,4 +51,4 @@ This form can be further simplified into the following
 
 == Notes ==
 
-* [[call style]] – How to make the MediaWiki linter accept the chained style
+* [[call style]] – how to make the MediaWiki linter accept the chained style
