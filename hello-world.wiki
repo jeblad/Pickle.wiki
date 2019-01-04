@@ -1,6 +1,6 @@
 = Hello World =
 
-Given a ''Hello World'' a few slightly different test sets can be made. The first one use an implicit subject, while the second use an explicit subject.
+Given a module ''Hello World'' a few slightly different test sets can be made. The first one use an implicit subject, while the second use an explicit subject.
 
 The module <code>Hello World</code> could be something like the following
 
