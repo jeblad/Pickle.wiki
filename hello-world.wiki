@@ -1,3 +1,5 @@
+= Hello World =
+
 Given a ''Hello World'' a few slightly different test sets can be made. The first one use an implicit subject, while the second use an explicit subject.
 
 The module <code>Hello World</code> could be something like the following
@@ -30,9 +32,9 @@ If we write out this code, with all extra statements, then it will be
 
 == Explicit subject ==
 
-Sometimes we can't use the implicit form, and we can't even identify the subject in a proper way. This could happen if we somehow must build the subject before it can be tested. In this case we must do an explicit transfer of test subjects, and that is usually done by a call inside a <code>subject</code> function. This function should return an instance of something that has or can be given a metatable. The <code>subject</code> is tucked away on a stack, and the top value reused whenever a frame (the <code>description</code> is a frame) lacks a subject.
+Sometimes we can't use the implicit form, and we can't even properly identify the subject. This could happen if we somehow must build the subject before it can be tested. In this case we must do an explicit transfer of test subjects, and that is usually done by a call inside a <code>subject</code> function. This function should return an instance of something that has or can be given a metatable. The <code>subject</code> is tucked away on a stack, and the top value reused whenever a frame (the <code>description</code> is a frame) lacks a subject.
 
-This gives form as the following
+This gives a form as the following
 
   subject (function()
     return require 'Module:Hello World'
@@ -49,4 +51,4 @@ This form can be further simplified into the following
 
 == Notes ==
 
-* [[call style]]
+* [[call style]] – How to make the MediaWiki linter accept the chained style
