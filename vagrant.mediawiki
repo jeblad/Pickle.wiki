@@ -320,6 +320,35 @@ Running the unit tests through composer makes the tests run at twice the speed.
 
 == Bugs & problems ==
 
+=== Role "scribunto" ===
+
+Until the <code>scribunto</code> role is fixed it must be manually set to use <code>standalone</code> instead of <code>sandbox</code>
+
+  # == Class: role::scribunto
+  # Configures Scribunto, an extension for embedding scripting languages
+  # in MediaWiki.
+  class role::scribunto {
+      include ::role::codeeditor
+      include ::role::syntaxhighlight
+  
+      require_package('lua5.1')
+  
+      mediawiki::extension { 'Scribunto':
+        settings => [
+              '$wgScribuntoEngineConf["luastandalone"]["luaPath"] = "/usr/bin/lua"',
+              '$wgScribuntoDefaultEngine = "luastandalone"',
+              '$wgScribuntoUseGeSHi      = true',
+              '$wgScribuntoUseCodeEditor = true',
+          ],
+          notify   => Service['apache2'],
+          require  => [
+              Mediawiki::Extension['CodeEditor'],
+              Mediawiki::Extension['SyntaxHighlight_GeSHi'],
+              Package['lua5.1'],
+          ],
+      }
+  }
+
 === Timeout after updating the key ===
 
 Usually something like "Timed out while waiting for the machine to boot." Try a new <code>$ vagrant reload</code>, usually it work, or slap the box with <code>$ vagrant reload --provision</code>.
