@@ -330,9 +330,7 @@ Until the <code>scribunto</code> role is fixed it must be manually set to use <c
   class role::scribunto {
       include ::role::codeeditor
       include ::role::syntaxhighlight
-  
       require_package('lua5.1')
-  
       mediawiki::extension { 'Scribunto':
         settings => [
               '$wgScribuntoEngineConf["luastandalone"]["luaPath"] = "/usr/bin/lua"',
