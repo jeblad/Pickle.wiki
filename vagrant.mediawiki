@@ -1,4 +1,6 @@
-This is the setup of an adjusted [https://en.wikipedia.org/wiki/Vagrant_(software) Vagrant] instance that can be used for testing and development of the extension.
+= Vagrant =
+
+This is the setup for a [https://en.wikipedia.org/wiki/Vagrant_(software) Vagrant] instance that can be used for testing and development of the extension.
 
 == Initial setup ==
 
@@ -8,23 +10,12 @@ The usual setup is as described on [https://mediawiki.org/wiki/MediaWiki-Vagrant
   $ cd ~/picklespace
   $ git clone --recursive https://gerrit.wikimedia.org/r/mediawiki/vagrant .
   $ ./setup.sh
-  $ vagrant up
+  $ vagrant roles enable pickle
+  $ vagrant up # first "up" will do a provision
 
-During first <code>$ vagrant up</code> I always gets missing or failed dependencies. Doing a <code>$ vagrant reload --provision</code> seems to solve the problem.
+After the first <code>vagrant up</code> everything should be loaded.
 
-Sometimes I'm stuck on missing <code>/var/log</code> on guest. Usually I just do a <code>vagrant destroy</code> and start over, but sometime I'm stuck. Only thing that worked for me in those cases was a <code>$ vagrant box remove trusty-cloud</code>. This is a very hard reset because something has gone really wrong in the guest.
-
-Sometimes I also gets <code>error: RPC failed; curl 56 GnuTLS recv error (-9): A TLS packet with unexpected length was received.</code> In those cases start from scratch and hope the best. It seems like the error is triggered by packet collisions, then gnuTLS fails, and then curl can't restart. See also [https://phabricator.wikimedia.org/T152801 Phabricator T152801] and [https://bugs.launchpad.net/ubuntu/+source/gnutls26/+bug/1111882 Launchpad: bug#1111882].
-
-After the first <code>vagrant up</code> everything should be loaded, but at this point it is the 8.7.0 version of the box. If instead a newer box should be used, then do
-
-  $ vagrant destroy
-  $ vagrant box update
-  $ vagrant up
-
-This could probably be done right after <code>./setup.sh</code> but it isn't tested.
-
-== Guest ==
+== Additional tweaks for the guest ==
 
 === Locales ===
 
@@ -38,19 +29,22 @@ Replace <code>nb_NO</code> with whatever locale that works for you. Then do
   $ sudo dpkg-reconfigure locales
   $ sudo update-locale LANG=nb_NO.UTF-8
 
-=== PHP 5.6 ===
+=== Update & Upgrade ===
 
-:''This seems unnecessary on the newer 'debian/contrib-jessie64' box''
-Default setup will create a Ubuntu 12.04 LTS (''Precise Pangolin'') [Seems like 14.04 (''Trusty Tahir'') is used now?] and after update and upgrade this will give PHP 5.5.9. Additional tools in the guest needs PHP 5.6, so it must be updated
+Make sure everything is updated
 
   $ vagrant ssh
-  $ LC_ALL=C.UTF-8 sudo add-apt-repository ppa:ondrej/php
   $ sudo apt-get update && sudo apt-get upgrade
-  $ sudo apt-get install -y php5.6
 
-After installation the version can be verified with
+Now reload the vagrant instance
 
-  $ php -v
+  $ exit
+  $ vagrant reload
+
+Then log back in and do some cleanup
+
+  $ vagrant ssh
+  $ sudo apt-get autoremove
 
 == Git update ==
 
@@ -63,65 +57,6 @@ At this point you should clean up the client for outdated apt pakages. Do a
   $ exit
 
 Note that this still leaves the box running old software, and you should do a <code>sudo apt-get update && sudo apt-get upgrade</code> from time to time.
-
-== Host ==
-
-Use the following additional roles
-* scribunto
-* wikieditor
-* codeeditor
-* geshi
-* memcached
-
-It is not strictly necessary to add wikieditor, codeeditor, and geshi, but it makes testing and documentation somewhat simpler. The role memcached can create problems, as pages with errors can be cached. It gives although a somewhat faster response from the server. The role geshi is necessary to get around a failure in scribunto to flag correct dependencies.
-
-=== Memcached ===
-
-Usually we don't mess around with heavily cached pages, but often a little caching help to get a decent response time.
-
-  $ vagrant enable-role memcached && vagrant provision && vagrant git-update
-
-Make sure that a purge of Main_page work and it loads again. Keep an eye on the sidebar, does it load as it should?
-
-=== WikiEditor ===
-
-Not really necessary, but we do want the CodeEditor.
-
-  $ vagrant enable-role wikieditor && vagrant enable-role codeeditor && vagrant provision && vagrant git-update
-
-Try to edit Mediawiki:Common.js and add a note to Mediawiki_tal:Common.js. Do ''not'' make any page in the Module namespace.
-
-=== Syntax highlight (geshi) ===
-
-Geshi isn't really necessary, but without it all code pages will look ugly. And then you get problems with Symfony.
-
-  $ vagrant enable-role geshi && vagrant provision && vagrant git-update
-
-Lot of stuff gets downloaded into the guest, keep an eye on the network load. It is likely you will get errors due to failed dependencies if you continue too early.
-
-=== Scribunto ===
-
-Scribunto is what we want to extend, and without it most of this is pretty much moot
-
-  $ vagrant enable-role scribunto && vagrant provision && vagrant git-update
-
-Try to make Module:Test with a <code>return {}</code> as the sole statement. Make sure syntax colouring works. Make sure that the module namespace is valid.
-
-=== Pickle ===
-
-The extension is available as an unstable developer edition at GitHub. Setup is pretty straight forward, clone and add an entry to <code>LocalSettings.php</code>. At some point the extension will be available as a role, but for now you add it manually to the Vagrant-instance.
-
-To clone the repository do
-
-  $ cd ~/picklespace/mediawiki/extensions
-  $ git clone https://github.com/jeblad/Pickle.git Pickle
-
-Then edit the file <code>~/picklespace/LocalSettings.php</code> (note that this is not the ordinary <code>LocalSettings.php</code>) and add
-
-  // Include additional extensions
-  wfLoadExtension( 'Pickle' );
-
-Now the extension should be listed on <code>http://127.0.0.1:8080/wiki/Special:Version</code>.
 
 == Resource allocations ==
 
@@ -145,7 +80,7 @@ If the number of cpus are increased beyond the actual number of cores an increas
 
 === Composer ===
 
-There can be timeouts in the Vagrant guest instance during composer runs. To adjust for the increased time do something like:
+There can be timeouts in the Vagrant guest instance during composer runs. To adjust for the increased time do something like
 
   $ vagrant ssh
   $ composer config --global process-timeout 900
@@ -346,6 +281,18 @@ Until the <code>scribunto</code> role is fixed it must be manually set to use <c
           ],
       }
   }
+
+=== Failed dependencies ===
+
+During first <code>$ vagrant up</code> I often gets missing or failed dependencies. Usually a <code>$ vagrant reload --provision</code> solve the problem.
+
+=== Missing /var/log ===
+
+Sometimes I'm stuck on missing <code>/var/log</code> on guest. Usually I just do a <code>vagrant destroy</code> and start over, but sometime I'm stuck. Only thing that worked for me in those cases was a <code>$ vagrant box remove trusty-cloud</code>. This is a very hard reset because something has gone really wrong in the guest.
+
+=== RPC failed ===
+
+Sometimes I gets <code>error: RPC failed; curl 56 GnuTLS recv error (-9): A TLS packet with unexpected length was received.</code> In those cases start from scratch and hope the best. It seems like the error is triggered by packet collisions, then gnuTLS fails, and then curl can't restart. See also [https://phabricator.wikimedia.org/T152801 Phabricator T152801] and [https://bugs.launchpad.net/ubuntu/+source/gnutls26/+bug/1111882 Launchpad: bug#1111882].
 
 === Timeout after updating the key ===
 
