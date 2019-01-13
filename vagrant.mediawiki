@@ -265,10 +265,10 @@ Until the <code>scribunto</code> role is fixed it must be manually set to use <c
   class role::scribunto {
       include ::role::codeeditor
       include ::role::syntaxhighlight
-      require_package('lua5.1')
       mediawiki::extension { 'Scribunto':
         settings => [
-              '$wgScribuntoEngineConf["luastandalone"]["luaPath"] = "/usr/bin/lua"',
+              '$wgScribuntoEngineConf["luastandalone"]["luaPath"] =
+                  "/vagrant/mediawiki/extensions/Scribunto/includes/engines/LuaStandalone/binaries/lua5_1_5_linux_64_generic/lua"',
               '$wgScribuntoDefaultEngine = "luastandalone"',
               '$wgScribuntoUseGeSHi      = true',
               '$wgScribuntoUseCodeEditor = true',
@@ -277,7 +277,6 @@ Until the <code>scribunto</code> role is fixed it must be manually set to use <c
           require  => [
               Mediawiki::Extension['CodeEditor'],
               Mediawiki::Extension['SyntaxHighlight_GeSHi'],
-              Package['lua5.1'],
           ],
       }
   }
