@@ -1,7 +1,0 @@
-= VScode snippets =
-
-Development of this extension is done in [https://e.wikipedia.org/wiki/Visual_Studio_Code Visual Studio Code]. To make it slightly easier and faster to type the Lua calls there is a set of code snippets. They are available for download from [https://marketplace.visualstudio.com/items?itemName=jeblad-3.WMFsnippets Visual Studio Marketplace: Lua snippets for Wikimedia] or from [https://github.com/jeblad/vscode-wikimediafunctions-snippets GitHub: jeblad/vscode-wikimediafunctions-snippets]. It is also possible to do a direct install from inside VScode
-
-    ext install jeblad-3.WMFsnippets
-
-Due to lack of a proper Lua intellisense it only works sort of halfway.
