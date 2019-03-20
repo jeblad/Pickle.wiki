@@ -14,7 +14,7 @@ The @{Frame} class (`describe`, `context`, `it`) will put data on a @{Stack} cal
 
 ## Methods
 
-An Adapt instance will typically store a set of objects for later retrieval and test. To load a test instance onto the stack use the table call form, that is `subject( ... )`. This will store whatever provided. Then those values can be processed with three types of operations; pick a value, transform the value, and evaluate a conditional on the value. The final value is then used for the final outcome of a single premise.
+An Adapt instance will typically store a set of objects for later retrieval and test. To load a test instance onto the stack use the table call form, that is `subject( ... )`. This will store whatever provided on the stack for later retrieval. Those values can be further conditioned and processed with three types of operations; pick a value, transform the value, and evaluate a conditional on the value. The final value is then used for the final outcome of a single premise.
 
 ### Pick value
 
