@@ -2,15 +2,39 @@
 
 The @{Adapt} class (`subject`, `expect`) defines an [assertion definition language](https://en.wikipedia.org/wiki/Assertion_definition_language) used in Pickle, which provides methods that are easy to use and fast to declare as long as the tests has a clearly defined structure. That is, it is a “pickle”.
 
-Tests can be described as series of [premises](https://en.wikipedia.org/wiki/Premise), that must evaluate to a true state. The outcome of a test can be viewed as a sequence of statements that are conjoined together. Because of the [logical conjunction](https://en.wikipedia.org/wiki/Logical_conjunction), the first //falsy// in the sequence will then imply that any further tests can be dismissed. This is the default case.
+Tests can be described as series of [premises](https://en.wikipedia.org/wiki/Premise), that must evaluate to a true state. The outcome of a test can be viewed as a sequence of statements that are conjoined together. Because of the [logical conjunction](https://en.wikipedia.org/wiki/Logical_conjunction), the first [falsy](https://en.wiktionary.org/wiki/falsy) in the sequence will then imply that any further tests can be dismissed. This is the default case.
 
-In some cases it is only necessary that one of a few tests has a true state. Because of the [logical disjunction](https://en.wikipedia.org/wiki/Logical_disjunction), the first //truthy// in the sequence will then imply that any further tests can be dismissed.
+In some cases it is only necessary that one of a few tests has a true state. Because of the [logical disjunction](https://en.wikipedia.org/wiki/Logical_disjunction), the first [truthy](https://en.wiktionary.org/wiki/truthy) in the sequence will then imply that any further tests can be dismissed.
 
-*NOTE*: It is not clear how the connectives should be set, and if a full description (statement, declaration) of the graph is necessary.
+*NOTE*: It is not clear how the [logical connectives](https://en.wikipedia.org/wiki/Logical_connective) should be set, and if a full description (statement, declaration) of the graph is necessary.
 
 The @{Frame} class (`describe`, `context`, `it`) will put data on a @{Stack} called `subject`, with last frame on top. This will then be available to `expect` for inspection.
 
 *NOTE*: This method of cross-referencing the Adapt instances could be dropped in favor of simply accessing the `subject`, leaving `expect` for other out-of-order tests.
+
+## Usage
+
+Present call works like the following
+
+```lua
+subject( 'foo' ) -- call as part of frame setup
+-- some processing
+-- ⋮
+-- more processing
+expect( 'string' ):first():asType():toBeSame()
+```
+
+The cross-referencing makes the use very opaque, but as most of its use is hidden it does not matter too much.
+
+*NOTE*: Corrected call would be like the following
+
+```lua
+subject( obj ) -- call as part of frame setup
+-- some processing
+-- ⋮
+-- more processing
+subject:first():asType():toBeSame( 'string' )
+```
 
 ## Methods
 
