@@ -1,16 +1,21 @@
 # Dataflow
 
-The software is organized as an extension to Mediawiki. During initializing of a page it will try to figure out if the page is a Lua module, and if so if it is a normal library or a test. If is is a normal library it will automatically run the tests, extract the result and show it through page indicators, add tracking categories and possibly log the result. If it is tests it will do nearly the same. The actions are triggered from `Pickle\Hooks::onContentAlterParserOutput()` ([Hooks.php](https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php)). During editing tests can be run from the edit page, but only if either the lib or the test are saved. In the current version it is not possible to do interactive testing when both lib and test is in an unsaved state. This could although be implemented.
+The software is organized as an [extension to Mediawiki](https://www.mediawiki.org/wiki/Manual:Extensions). During initializing of a page it will test whether the page is a Lua module, and if so whether it is a lib page (the normal code page) or a test page. If is is a lib page it will automatically run the tests, extract the result and show it through page indicators, add tracking categories and possibly log the result. If it is tests it will do nearly the same, but roles are slightly changed. The actions are triggered from `Pickle\Hooks::onContentAlterParserOutput()` ([Hooks.php](https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php)). During editing tests can be run from the edit page, but only if either the lib or the test are saved. In the current version it is not possible to do interactive testing with both lib and test is in an unsaved state. This could although be implemented.
 
-On each test page a small template with `&#123;&#123;#invoke:pickle|tap&#125;&#125;` (can be slightly different) will be evaluated during rendering. Actual call can be configured in [en.json](https://github.com/jeblad/Pickle/blob/master/i18n/en.json), message *pickle-testspec-invoke*. This is then used for an automatic call, and the outcome will be parsed according to the configuration. Most of this goes on in `Pickle\Hooks::onContentAlterParserOutput()` ([Hooks.php](https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php)) or is called from this hook handler.
+On each test page a small template with `{{#invoke:pickle|tap}}` (can be slightly different) will be evaluated during rendering. Actual call can be configured in the *pickle-testspec-invoke* message at [en.json](https://github.com/jeblad/Pickle/blob/master/i18n/en.json). This message is exempt from translation. The message is then used for an automatic call, and the outcome will be parsed according to the configuration. Most of this goes on in `Pickle\Hooks::onContentAlterParserOutput()` ([Hooks.php](https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php)) or is called from this hook handler.
 
-As rerendering can be triggered by unrelated edits all logging is done by a system user, the [Observer](https://github.com/jeblad/Pickle/blob/master/includes/Observer/). Actual user can be configured in [extension.json](https://github.com/jeblad/Pickle/blob/master/extension.json), entry *ObserverID*. In some cases it is possible to identify a likely user, that is a user editing either tester or testee within a few minutes, but the editing could be unrelated to an observed failure due to changes in included libraries. Code for identifying the editing user has not been made, as it is assumed that identifying wrong user would create to much on-wiki discussion and blame-game.
+As rendering can be triggered by unrelated edits all logging is done by a system user, the [Observer](https://github.com/jeblad/Pickle/blob/master/includes/Observer/). Actual user can be configured in [extension.json](https://github.com/jeblad/Pickle/blob/master/extension.json), entry *ObserverID*. In some cases it is possible to identify a likely user, that is a user editing either tester or testee within a few minutes, but the editing could be unrelated to an observed failure due to changes in included libraries. Code for identifying the editing user has not been made, as it is assumed that identifying wrong user would create to much on-wiki discussion and blame-game.
 
 ## Initial rendering
 
 The initial processing continues up to a point where it is clear whether the page is a test module. During this phase the page can be given additional items.
 
-### Hooks
+- figure out whether the page should be included or excluded
+- find a startegy for invoking the page
+- find a strategy for extracting the status
+- jsfgn
+
+### Include or exclude the page
 
 The page is first checked for correct content model. This initial filtering is on content model, not on namespace. Pages can be moved around, and namespaces are not a good indicator on how to handle a page. Wrong content model will lead to termination of further processing.
 
@@ -18,15 +23,15 @@ Next the page is checked for exclusion, as some common pages are explicit exclud
 
 The default exclusion set contains subpages for *doc*, *conf*, *data*, *i18n*, and *l10n*. This set should probably be locally configured at each site, but then the actual impact would be higher.
 
-### InvokeSubpage
+### Invoke the subpage
 
 Next up is an attempt to find a strategy for invoking the page. This makes it possible to do more informed decisions whether the page can be called. Actual strategy can be configured in extension.json, entry *InvokeSubpage*. If no strategy is found, then further processing is terminated. At this point we have verified that the page is callable.
 
-InvokeSubpage should probably be renamed, it is not a strategy only for subpages but all pages. If necessary the strategy can be extended with additional tests. First strategy that accepts the page will be used, and further processing terminated.
+InvokeSubpage should probably be renamed, it is not a strategy only for subpages but all pages. If necessary, then the strategy can be extended with additional tests. First strategy that accepts the page will be used, and further processing terminated.
 
 If the page is accepted, then it is checked to see if it is a valid subpage, that is a test page or a normal lib. It will then try to invoke the page, possibly squashing the page to get rid of noise if it is a [TAP report](https://github.com/jeblad/Pickle/wiki/tap) ([TAP](https://github.com/jeblad/Pickle/blob/master/includes/TAP)).
 
-### ExtractStatus
+### Extract the status
 
 The status is then extracted ([ExtractStatus](https://github.com/jeblad/Pickle/blob/master/includes/ExtractStatus)) from the end result. This will then be passed on to the hooks *SpecTesterGadgets* or *SpecTesteeGadgets*. Bindings for the handlers for these hooks can be found in extension.json, under the section *Hook*.
 
@@ -34,9 +39,9 @@ If the page is a tester page, then a help link ([Help](https://github.com/jeblad
 
 After the handlers are run, the initial processing will terminate.
 
-### Additional hooks
+### Additional hooks (should be moved)
 
-Both the hooks *SpecTesterGadgets* and *SpecTesteeGadgets* has handlers that add the [page indicators](https://github.com/jeblad/Pickle/wiki/page-indicators) ([Indicator](https://github.com/jeblad/Pickle/blob/master/includes/Indicator)) for page status. In addition the hook for *SpecTesteeGadgets* has handlers for adding [tracking categories](https://github.com/jeblad/Pickle/wiki/tracking-categories) ([Category](https://github.com/jeblad/Pickle/blob/master/includes/Category)) and  [test log](https://github.com/jeblad/Pickle/wiki/test-log) ([LogEntry](https://github.com/jeblad/Pickle/blob/master/includes/LogEntry)).
+Both the hooks *SpecTesterGadgets* and *SpecTesteeGadgets* has handlers that add the [page indicators](https://github.com/jeblad/Pickle/wiki/page-indicators) ([Indicator](https://github.com/jeblad/Pickle/blob/master/includes/Indicator)) for page status, in addition the hook for *SpecTesteeGadgets* has handlers for adding [tracking categories](https://github.com/jeblad/Pickle/wiki/tracking-categories) ([Category](https://github.com/jeblad/Pickle/blob/master/includes/Category)) and  [test log](https://github.com/jeblad/Pickle/wiki/test-log) ([LogEntry](https://github.com/jeblad/Pickle/blob/master/includes/LogEntry)).
 
 ## Extended processing
 
