@@ -38,56 +38,25 @@ subject:first():asType():toBeSame( 'string' )
 
 ## Methods
 
-An Adapt instance will typically store a set of objects for later retrieval and test. To load a test instance onto the stack use the table call form, that is `subject( ... )`. This will store whatever provided on the stack for later retrieval. Those values can be further conditioned and processed with three types of operations; pick a value, transform the value, and evaluate a conditional on the value. The final value is then used for the final outcome of a single premise.
+Adapt instances will typically store a set of objects for later retrieval and test on a call graph. Normally the overall outcome should be completely transparent, but the actual result from the method itself will not be available. It is hidden into the overall execution of the call graph.
 
-### Pick value
+To load a test instance onto the stack use the table call form, that is `subject( ... )`. This will store whatever provided on the stack for later retrieval. Those values can be further conditioned and processed with three types of operations; pick a value, transform the value, and evaluate a conditional on the value. The final value is then used for the final outcome of a single premise.
 
-- @{Adapt:first} – Pick the first item.
-- @{Adapt:second} – Pick the second item.
-- @{Adapt:third} – Pick the third item.
-- @{Adapt:fourth} – Pick the fourth item.
-- @{Adapt:fifth} – Pick the fifth item.
-- @{Adapt:sixth} – Pick the sixth item.
-- @{Adapt:seventh} – Pick the seventh item.
-- @{Adapt:eight} – Pick the eight item.
-- @{Adapt:ninth} – Pick the ninth item.
-- @{Adapt:tenth} – Pick the tenth item.
-- @{Adapt:eleventh} – Pick the eleventh item.
-- @{Adapt:twelfth} – Pick the twelfth item.
+A call graph is used instead of direct execution due to two reasons; *out-of-order creation* and *retrospective inspection*.
 
-### Transform value
+*Out-of-order creation* allows parts of the call graph to be created without following any strict order, thus allowing more readable statements. Only when all necessary parts are registered, and a final condition called, then the value will be processed and the outcome returned.
 
-- @{Adapt:asType} – Transform to type name.<br>Aliases: `type`
-- @{Adapt:asUpper} – Transform to upper case character.<br>Aliases: `upper`, `asUC`, `uc`
-- @{Adapt:asLower} – Transform to lower case character.<br>Aliases: `lower`, `asLC`, `lc`
-- @{Adapt:asUpperFirst} – Transform first character to upper case.<br>Aliases: `upperfirst`, `asUCFirst`, `asUCfirst`, `ucfirst`
-- @{Adapt:asLowerFirst} – Transform first character to lower case.<br>Aliases: `lowerfirst`, `asLCFirst`, `asLCfirst`, `lcfirst`
-- @{Adapt:asReverse} – Transform to reversed character sequence.<br>Aliases: `reverse`
-- @{Adapt:asUUpper} – Transform to upper case code point.<br>Aliases: `uupper`, `asUUC`, `uuc`
-- @{Adapt:asULower} – Transform to lower case code point.<br>Aliases: `ulower`, `asULC`, `ulc`
-- @{Adapt:asUUpperFirst} – Transform first code point to upper case.<br>Aliases: `uupperfirst`, `asUUCFirst`, `asUUCfirst`, `uucfirst`
-- @{Adapt:asULowerFirst} – Transform first code point to lower case.<br>Aliases: `ulowerfirst`, `asULCFirst`, `asULCfirst`, `ulcfirst`
-- @{Adapt:asUNFC} – Transform to Unicode Normalized Form C.<br>Aliases: `unfc`, `uNFC`, `nfc`
-- @{Adapt:asUNFD} – Transform to Unicode Normalized Form D.<br>Aliases: `unfd`, `uNFD`, `nfd`
-- @{Adapt:asNumber} – Transform to number.<br>Aliases: `number`, `asNum`, `num`
-- @{Adapt:asString} – Transform to string.<br>Aliases: `string`, `asStr`, `str`
-- @{Adapt:asFloor} – Transform to floor of number.<br>Aliases: `floor`
-- @{Adapt:asCeil} – Transform to ceil of number.<br>Aliases: `ceil`
-- @{Adapt:asRound} – Transform to rounded number.<br>Aliases: `round`
-- @{Adapt:asInteger} – Transform to integer part of number.<br>Aliases: `integer`, `asInt`, `int`
-- @{Adapt:asFraction} – Transform to fraction part of number.<br>Aliases: `fraction`, `asFrac`, `frac`
+*Retrospective inspection* allows processing the final outcome, and then inspecting parts of the overall graph. If we get a specific value, was some other value a correct or invalid type? This can make testing possible in some cases where we can't make hard assumptions about the input values. Most common use case is to invalidate an otherwise failing proposition.
 
-### Conditional
+### <a id="pick">Pick</a>
 
-- @{Adapt:toBeEqual} – Compare as equal.<br>Aliases: `equal`, `isEqual`, `ifEqual`
-- @{Adapt:toBeBooleanEqual} – Compare as boolean equal.<br>Aliases: `booleanequal`, `isBooleanEqual`, `ifBooleanEqual`
-- @{Adapt:toBeStrictEqual} – Compare as strict equal.<br>Aliases: `strictequal`, `isStrictEqual`, `ifStrictEqual`
-- @{Adapt:toBeSame} – Compare as the same.<br>Aliases: `same`, `isSame`, `ifSame`
-- @{Adapt:toBeDeepEqual} – Compare as deep equal.<br>Aliases: `deepequal`, `isDeepEqual`, `ifDeepEqual`
-- @{Adapt:toBeContained} – Compare as contained within.<br>Aliases: `contained`, `isContained`, `ifContained`
-- @{Adapt:toBeLesserThan} – Compare as lesser than.<br>Aliases: `lesser`, `lt`, `toBeLesser`, `toBeLT`, `isLesser`, `isLT`, `ifLesser`, `ifLT`
-- @{Adapt:toBeGreaterThan} – Compare as greater than.<br>Aliases: `greater`, `gt`, `toBeGreater`, `toBeGT`, `isGreater`, `isGT`, `ifGreater`, `ifGT`
-- @{Adapt:toBeLesserOrEqual} – Compare as lesser or equal.<br>Aliases: `lesserOrEqual`, `le`, `toBeLE`, `isLesserOrEqual`, `isLE`, `ifLesserOrEqual`, `ifLE`
-- @{Adapt:toBeGreaterOrEqual} – Compare as greater or equal.<br>Aliases: `greaterOrEqual`, `ge`, `toBeGE`, `isGreaterOrEqual`, `isGE`, `ifGreaterOrEqual`, `ifGE`
-- @{Adapt:toBeMatch} – Compare as a pattern match.<br>Aliases: `match`, `isMatch`, `ifMatch`
-- @{Adapt:toBeUMatch} – Compare as a Unicode pattern match.<br>Aliases: `umatch`, `isUMatch`, `ifUMatch`
+A delayed action to chose one of several returned values.
+
+### <a id="transform">Transform</a>
+
+A delayed action to somehow transform a value.
+
+### <a id="condition">Condition</a>
+
+A delayed action to compare the values.### Pick value
+
