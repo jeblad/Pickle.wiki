@@ -1,6 +1,6 @@
 # Frame
 
-All of *describe*, *context*, and *it*, are frames that encapsulates sets of tests and other frames. If the code evaluates without an error, or the error is listed as an expected error, then the report will have a line for the frame that has an initial “ok”. If something fails it will read “not ok” and all reports will possibly be exposed. In addition there will be a description of the frame, which typically will name the frame.
+All of *describe*, *context*, and *it*, are frames that encapsulates sets of tests and other frames. If the code evaluates without an error, or the error is listed as an expected error, then the report will have a line for the frame that has an initial “ok”. If something fails it will read “not ok” and all reports will possibly be exposed. There will also be a description of the failing frame, which typically will include its type and description.
 
 The *description* will if necessary call `require` with the testee as argument. This will then become the top of the subject stack. The *context* and *it* will not set subject.
 

@@ -1,12 +1,14 @@
 # Adapt
 
+*TODO*: Merge in [expect](expect.md.html).
+
 The @{Adapt} class (`subject`, `expect`) defines an [assertion definition language](https://en.wikipedia.org/wiki/Assertion_definition_language) used in Pickle, which provides methods that are easy to use and fast to declare as long as the tests has a clearly defined structure. That is, it is a “pickle”.
 
-Tests can be described as series of [premises](https://en.wikipedia.org/wiki/Premise), that must evaluate to a true state. The outcome of a test can be viewed as a sequence of statements that are conjoined together. Because of the [logical conjunction](https://en.wikipedia.org/wiki/Logical_conjunction), the first [falsy](https://en.wiktionary.org/wiki/falsy) in the sequence will then imply that any further tests can be dismissed. This is the default case.
+Tests can be described as series of [premises](https://en.wikipedia.org/wiki/Premise), that must evaluate to a true state. The outcome of a test can be viewed as a sequence of statements that are conjoined together with an `and`. Because of the [logical conjunction](https://en.wikipedia.org/wiki/Logical_conjunction), the first [falsy](https://en.wiktionary.org/wiki/falsy) in the sequence will then imply that any further tests can be dismissed. This is the default case.
 
 In some cases it is only necessary that one of a few tests has a true state. Because of the [logical disjunction](https://en.wikipedia.org/wiki/Logical_disjunction), the first [truthy](https://en.wiktionary.org/wiki/truthy) in the sequence will then imply that any further tests can be dismissed.
 
-*NOTE*: It is not clear how the [logical connectives](https://en.wikipedia.org/wiki/Logical_connective) should be set, and if a full description (statement, declaration) of the graph is necessary.
+*NOTE*: It is not clear how the [logical connectives](https://en.wikipedia.org/wiki/Logical_connective) should be set for a logical disjunction of assertions, and if a full description (statement, declaration) of the graph is necessary.
 
 The @{Frame} class (`describe`, `context`, `it`) will put data on a @{Stack|stack} `subject`, with last frame on top. This will then be available to `expect` for inspection.
 
@@ -50,13 +52,12 @@ A call graph is used instead of direct execution due to two reasons; *out-of-ord
 
 ### <a id="pick">Pick</a>
 
-A delayed action to chose one of several returned values.
+This is delayed actions to chose one of several returned values.
 
 ### <a id="transform">Transform</a>
 
-A delayed action to somehow transform a value.
+This is delayed actions to somehow transform a value.
 
 ### <a id="condition">Condition</a>
 
-A delayed action to compare the values.### Pick value
-
+This is delayed actions to compare the values.

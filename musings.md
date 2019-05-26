@@ -6,7 +6,7 @@ The initial concept is at [w:no:User:Jeblad/Module:BDD](https://no.wikipedia.org
 
 ## Import of module under test
 
-At present the module under test is imported by a require. This is not a good solution, it is like using a global var for the module. Instead the modules should be injected into the tests. This imply that the test callbacks are held in an unevaluated state until the tested module is injected.
+At present the module under test is imported by a `require`. This is not a good solution, it is like using a global var for the module. Instead, the modules should be injected into the tests. This imply that the test callbacks are held in an unevaluated state until the tested module is injected.
 
 Present call is like this at the top of the pickle page `Module:Foo` (This is according to [w:no:User:Jeblad/Module:BDD/dok](https://no.wikipedia.org/wiki/User:Jeblad/Module:BDD/dok))
 

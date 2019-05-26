@@ -4,14 +4,14 @@ Various sources used during the development. This list is only a starting point 
 
 ## See also
 
-* [w:no:Module:BDD](https://no.wikipedia.org/wiki/Module:BDD) ([subpages](https://no.wikipedia.org/wiki/Special:Prefixindex/Bruker:Jeblad/Module:BDD)) – the initial test of the idea
-* [mw:Extension:Scribunto](https://mediawiki.org/wiki/Extension:Scribunto)
+* [Wikipedia:no:Module:BDD](https://no.wikipedia.org/wiki/Module:BDD) ([subpages](https://no.wikipedia.org/wiki/Special:Prefixindex/Bruker:Jeblad/Module:BDD)) – the initial test of the idea
+* [MediaWiki:Extension:Scribunto](https://mediawiki.org/wiki/Extension:Scribunto)
 ** [Lua reference manual](https://mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual)
-* [phab:extension-Scribunto](https://phabricator.wikimedia.org/diffusion/ELUA/browse/master/)
-* [mw:Extension:Capiunto](https://www.mediawiki.org/wiki/Extension:Capiunto)
-* [phab:extension-Capiunto](https://phabricator.wikimedia.org/diffusion/ECAP/browse/master/) – examples on how to access Scribunto
-* [mw:Extension:Flow](https://www.mediawiki.org/wiki/Extension:Flow)
-* [phab:extension-Flow](https://phabricator.wikimedia.org/diffusion/EFLW/browse/master/) – examples on how to interface with Mediawiki
+* [Phabricator:extension-Scribunto](https://phabricator.wikimedia.org/diffusion/ELUA/browse/master/)
+* [MediaWiki:Extension:Capiunto](https://www.mediawiki.org/wiki/Extension:Capiunto)
+* [Phabricator:extension-Capiunto](https://phabricator.wikimedia.org/diffusion/ECAP/browse/master/) – examples on how to access Scribunto
+* [MediaWiki:Extension:Flow](https://www.mediawiki.org/wiki/Extension:Flow)
+* [Phabricator:extension-Flow](https://phabricator.wikimedia.org/diffusion/EFLW/browse/master/) – examples on how to interface with Mediawiki
 
 ## Literature
 

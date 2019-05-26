@@ -1,19 +1,21 @@
 # Dataflow
 
-The software is organized as an [extension to Mediawiki](https://www.mediawiki.org/wiki/Manual:Extensions). During initializing of a page it will test whether the page is a Lua module, and if so whether it is a lib page (the normal code page) or a test page. If is is a lib page it will automatically run the tests, extract the result and show it through page indicators, add tracking categories and possibly log the result. If it is tests it will do nearly the same, but roles are slightly changed. The actions are triggered from `Pickle\Hooks::onContentAlterParserOutput()` ([Hooks.php](https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php)). During editing tests can be run from the edit page, but only if either the lib or the test are saved. In the current version it is not possible to do interactive testing with both lib and test is in an unsaved state. This could although be implemented.
+The software is organized as an [extension to Mediawiki](https://www.mediawiki.org/wiki/Manual:Extensions). During initializing of a page it will test whether the page is a Lua module, and if so whether it is a lib page (the normal code page) or a test page. If it is a lib page it will automatically run the tests, extract the result and show it through page indicators, add tracking categories and possibly log the result. If it is tests it will do nearly the same, but roles are slightly changed. The actions are triggered from `Pickle\Hooks::onContentAlterParserOutput()` ([Hooks.php](https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php)). During editing tests can be run from the edit page, but only if either the lib or the test are saved. In the current version it is not possible to do interactive testing with both lib and test is in an unsaved state. This could although be implemented.
 
 On each test page a small template with `{{#invoke:pickle|tap}}` (can be slightly different) will be evaluated during rendering. Actual call can be configured in the *pickle-testspec-invoke* message at [en.json](https://github.com/jeblad/Pickle/blob/master/i18n/en.json). This message is exempt from translation. The message is then used for an automatic call, and the outcome will be parsed according to the configuration. Most of this goes on in `Pickle\Hooks::onContentAlterParserOutput()` ([Hooks.php](https://github.com/jeblad/Pickle/blob/master/includes/Hooks.php)) or is called from this hook handler.
 
-As rendering can be triggered by unrelated edits all logging is done by a system user, the [Observer](https://github.com/jeblad/Pickle/blob/master/includes/Observer/). Actual user can be configured in [extension.json](https://github.com/jeblad/Pickle/blob/master/extension.json), entry *ObserverID*. In some cases it is possible to identify a likely user, that is a user editing either tester or testee within a few minutes, but the editing could be unrelated to an observed failure due to changes in included libraries. Code for identifying the editing user has not been made, as it is assumed that identifying wrong user would create to much on-wiki discussion and blame-game.
+As rendering can be triggered by unrelated edits all logging is done by a system user, the [Observer](https://github.com/jeblad/Pickle/blob/master/includes/Observer/). Actual user can be configured in [extension.json](https://github.com/jeblad/Pickle/blob/master/extension.json), entry *ObserverID*. In some cases it is possible to identify a likely user, that is a user editing either tester or testee within a few minutes, but the editing could be unrelated to an observed failure due to changes in included libraries. Code for identifying the editing user has not been made, as it is assumed that identifying wrong user would create too much on-wiki discussion and blame-game.
 
 ## Initial rendering
 
 The initial processing continues up to a point where it is clear whether the page is a test module. During this phase the page can be given additional items.
 
-- figure out whether the page should be included or excluded
-- find a startegy for invoking the page
-- find a strategy for extracting the status
-- jsfgn
+It will then
+
+- figure out whether the page should be included or excluded,
+- find a strategy for invoking the page,
+- find a strategy for extracting the status, and
+- jsfgn (TODO)
 
 ### Include or exclude the page
 
@@ -41,7 +43,7 @@ After the handlers are run, the initial processing will terminate.
 
 ### Additional hooks (should be moved)
 
-Both the hooks *SpecTesterGadgets* and *SpecTesteeGadgets* has handlers that add the [page indicators](https://github.com/jeblad/Pickle/wiki/page-indicators) ([Indicator](https://github.com/jeblad/Pickle/blob/master/includes/Indicator)) for page status, in addition the hook for *SpecTesteeGadgets* has handlers for adding [tracking categories](https://github.com/jeblad/Pickle/wiki/tracking-categories) ([Category](https://github.com/jeblad/Pickle/blob/master/includes/Category)) and  [test log](https://github.com/jeblad/Pickle/wiki/test-log) ([LogEntry](https://github.com/jeblad/Pickle/blob/master/includes/LogEntry)).
+Both the hooks *SpecTesterGadgets* and *SpecTesteeGadgets* has handlers that add the [page indicators](https://github.com/jeblad/Pickle/wiki/page-indicators) ([Indicator](https://github.com/jeblad/Pickle/blob/master/includes/Indicator)) for page status, in addition the hook for *SpecTesteeGadgets* has handlers for adding [tracking categories](https://github.com/jeblad/Pickle/wiki/tracking-categories) ([Category](https://github.com/jeblad/Pickle/blob/master/includes/Category)) and [test log](https://github.com/jeblad/Pickle/wiki/test-log) ([LogEntry](https://github.com/jeblad/Pickle/blob/master/includes/LogEntry)).
 
 ## Extended processing
 
@@ -49,9 +51,9 @@ When a page is detected as a test page, then it is processed to get its return s
 
 ### LuaLibrary
 
-The tests are implemented as plain lua functions. These follows a spec-like layout, although with some variations. A very thin shim is called initially as `describe`, and this is used to bootstrap the rest of the system. This will as default try to set up the system to use the superpage as the initial test subject. This avoids some boilerplate code. The assumption is to use the outer `describe` in a single call, and then to use the return value from this as the returned table from the module. After the initial call the functions in this table can be used to access the various states and values.
+The tests are implemented as plain lua functions, and follows a spec-like layout, although with some variations. A very thin shim is called initially as `describe`, and this is used to bootstrap the rest of the system. This will as default try to set up the system to use the superpage as the initial test subject. This avoids some boilerplate code. The assumption is to use the outer `describe` in a single call, and then to use the return value from this as the returned table from the module. After the initial call the functions in this table can be used to access the various states and values.
 
-Without running `describe` the bootstrapped functions will not be available, which means they will not exist in the debug console. It is important to know this, as you will not have access to them from the console before this call, but it is also important because without this initial call it will not interfere with normal lua modules. It also means that the environment created inside the test will not leak out into other code. Unfortunately it als makes testing of the Pickle library itself a bit cumbersome.
+Without running `describe` the bootstrapped functions will not be available, which means they will not exist in the console. It is important to know this, as you will not have access to them from the console before this call, but it is also important because without this initial call it will not interfere with normal lua modules. It also means that the environment created inside the test will not leak out into other code. Unfortunately it also makes testing of the Pickle library itself a bit cumbersome.
 
 ### LuaLibPickle
 
@@ -59,21 +61,21 @@ Initially some configuration needs to be passed from [extension.json](https://gi
 
 ### Pickle
 
-The access point for the library is [Pickle.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/non-pure/Pickle.lua). This bootstraps the full harness through the call `describe`. After the call all of [engine](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine) is available, and those parts will include other parts as necessary. In particular  [Adapt.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua), [Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua), and [Spy.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Spy.lua) will be bootstrapped. Before this initial process is done no report will be available.
+The access point for the library is [Pickle.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/non-pure/Pickle.lua). This bootstraps the full harness through the call `describe`. After the call the [engine](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine) is available, and other parts will be included as necessary. In particular [Adapt.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua), [Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua), and [Spy.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Spy.lua) will be bootstrapped. Before the initial process is done, no reports will be available.
 
 ### Frame
 
 The functions `describe`, `context`, and `it` are test harness at various levels ([Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua)), that is functions with closures holding references to frames. The functions can take a table as a subject, strings that contains data for examples, and a function acting as the test fixture.
 
-An alternate interpretation is that the function (the fixture) is a representation of the world, and within this world a table (the subject) should be a valid instance when it is instantiated with the example data. For now we assume we are using [universal quantifier](https://en.wikipedia.org/wiki/universal_quantifier) (∀x) as a paradigm, all tests in a set of test cases must hold, so any any interpretation that fails will trigger a return from the world. That is we assume the test to be an approximation to a [tautology](https://en.wikipedia.org/wiki/Tautology_(logic)).
+An alternate interpretation is that the function (the fixture) is a representation of the world, and within this world a table (the subject) should be a valid instance when it is instantiated with the example data. For now, we assume we are using [universal quantifier](https://en.wikipedia.org/wiki/universal_quantifier) (∀x) as a paradigm, all tests in a set of test cases must hold, so any interpretation that fails will trigger a return from the world. That is, we assume the test to be an approximation to a [tautology](https://en.wikipedia.org/wiki/Tautology_(logic)).
 
 Later on it might be interesting to add testing with [existential quantification](https://en.wikipedia.org/wiki/existential_quantification) (∃x), that is *some* test in a set of test cases must hold.
 
-When `describe` returns it will return the unevaluated outer frame. It must be explicitly evaluated by calling `eval`. By using access functions it can be further manipulated, in particular reports according to the [Test Anything Protocol](https://en.wikipedia.org/wiki/Test_Anything_Protocol) can be made. That report is used as the rendered result that is shown by the indicators and so forth. It can also be prodded by clicking the run button in the test console.
+When `describe` returns, it will return the unevaluated outer frame. It must be explicitly evaluated by calling `eval`. By using access functions it can be further manipulated, in particular reports according to the [Test Anything Protocol](https://en.wikipedia.org/wiki/Test_Anything_Protocol) can be made. That report is used as the rendered result that is shown by the indicators and so forth. It can also be prodded by clicking the run button in the test console.
 
 ### Extractor
 
-An *extractor* is a mechanism to get the actual arguments out of the strings that are used as examples to a frame. There are several types of extractors for for various types of arguments([extractor](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/extractor/)). The collection of all arguments for a single example is then provided for the fixture.
+An *extractor* is a mechanism to get the actual arguments out of the strings that are used as examples to a frame. There are several types of extractors for various types of arguments([extractor](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/extractor/)). The collection of all arguments for a single example is then provided for the fixture.
 
 *NOTE*: The remaining string from the example is collected as a key for identifying a translator, and also for reuse if a translator is missing.
 
@@ -93,13 +95,13 @@ Usually code will be tested with as little additional code as possible, but some
 
 Spies can only be injected on provided code. That means code hidden away inside a module can't be tested. By including references only during testing otherwise hidden functionality can be exposed to testing, without making the code available for general use.
 
-*NOTE*: Seems like the injection mechanism is lost, a merge gone wrong?
+*NOTE*: Seems like the injection mechanism is lost, is it merge gone wrong?
 
 ## Final rendering
 
-The results will be used during automated processing and will also be provided to the end user. 
+The results will be used during automated processing and will also be provided to the end user.
 
-### Reports and renderers
+### Reports and renders
 
 Reports holds a trace of what goes on inside the fixtures, and the final outcome of each interpretation. The reports are rendered in a specific style, and can be one of *vivid*, *full*, or *compact*. Compact is sufficient for creation of the indicator, and does not include the trace. Full is used as default, and includes the trace. Vivid is for the console and is strictly speaking not valid TAP.
 
@@ -107,8 +109,8 @@ Reports and renders are not stable and will be changed.
 
 ### Translators
 
-The test results can be translated into other languages. To facilitate this the parsed examples are split into a reusable string and its arguments. The string can be used as a key for lookup in a table with translations, and the arguments can then be reinserted into the translated string. If the arguments can be adjusted to the new language it works quiite well, but for a lot of languages there are no way to translate the arguments properly.
+The test results can be translated into other languages. To facilitate this the parsed examples are split into a reusable string and its arguments. The string can be used as a key for lookup in a table with translations, and the arguments can then be reinserted into the translated string. If the arguments can be adjusted to the new language it works quite well, but for a lot of languages there are no way to translate the arguments properly.
 
 Translations are only provided as a help for the end users, the non-programmers, so they can get a grasp on why something is failing. The translations are not ment as a tool for the programmers, and it is not ment to be used in the tests. In particular, the translations are not used for automated processing.
 
-*NOTE*: This is only rudimentarly implemented.
+*NOTE*: This is only rudimentary implemented.

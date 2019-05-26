@@ -38,12 +38,11 @@ The special user must be manually created, and unless created status change log 
 
 Log entries will be made on changes, and it is the final state that is logged
 
-
 - track/good – all tests passed
 - track/fail – some tests failed
 - track/skip-good – all tests passed, but some tests marked “skip” (i.e. could be a pending failure)
 - track/skip-fail – some tests failed, and some tests also marked “skip”
 - track/todo-good – all tests passed, but some tests marked “todo” (i.e. could be a pending failure)
 - track/todo-fail – some tests failed, and some tests also marked “skip”
-- track/missing – missing testpage
-- track/unknown – unknown testpage
+- track/missing – missing test page
+- track/unknown – unknown test page

@@ -10,7 +10,7 @@ Parsing Test anything protocol are done in [Github: jeblad/Pickle/includes/TAP](
 
 Processing of TAP reports attempts to verify whether any entry are *failed* (*not ok*), then checks if all are *passed* (*ok*), and then if any of *skipped* and *todo* are set. The purpose is to detect an overall result that will convey to the user the present state of the module. In that process a lot of information is thrown away, as it is only the final state that is important.
 
-The output should be sufficient to be parsed by some generic TAP software, and it should also be fairly easy to create new testing frameworks. Those can be rather different from the pickle framework.
+The output should be sufficient to be parsed by some generic TAP software, and it should also be fairly easy to create new testing frameworks. Those frameworks can be rather different from the pickle framework.
 
 ## Examples
 
@@ -45,4 +45,4 @@ ok
 
 ## Variation
 
-To ease interpretation the background color could be changed to convey the overall state. A redish color would indicate failing tests, and a greenish color would indicate good tests. This can be done by selectors.
+To ease interpretation the background color could be changed to convey the overall state. A reddish color would indicate failing tests, and a greenish color would indicate good tests. This can be done by selectors.

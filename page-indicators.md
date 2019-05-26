@@ -10,9 +10,9 @@ The mechanism for filtering out modules with public methods, and only marking th
 
 ## Symbols
 
-The actual symbol and styling has only been through a very rudimentary design process. It is probably obvious that it should employ the colors used by other such testing frameworks, thereby the red, yellow, and green. It should probably also use a variation over the help-link already in use, thereby the encircled symbol. It is not a predicate (help link), it is an interjection (pickle link), and as such we shift from a question mark and to an exclamation mark or something similar.
+The actual symbol and styling has only been through a very rudimentary design process. They should probably employ the colors used by other such testing frameworks, thereby the red, yellow, and green. They should also use a variation over the help-link already in use, thereby the encircled symbol. Note that they are not a predicate (help link), they are interjection (pickle link), and as such we shift from a question mark and to an exclamation mark or something similar.
 
-The coloring for some symbols are somewhat heavy, and could be adjusted. All are available on Commons in [c:Category: Spec](https://commons.wikimedia.org/wiki/Category:Spec), and it would be interesting if someone would create alternate designs. The whole link can be styled, so other schemes can be discussed too. Coloring behind the whole link was tested, but found to create to much visual distraction.
+The coloring for some symbols are somewhat heavy, and could be adjusted. All are available on Commons in [c:Category: Spec](https://commons.wikimedia.org/wiki/Category:Spec), and it would be interesting if someone would create alternate designs. The whole link can be styled, so other schemes can be discussed too. Coloring behind the whole link was tested, but found to create too much visual distraction.
 
 ;<img src="https://github.com/jeblad/Pickle/blob/master/modules/images/ext.pickle.indicator.icon/minified/fail-ltr.svg" height="64" width="64" /> Failed
 : The icon for failed state is a cross mark within a circle. A cross mark is typically used for something negative and dismissed. The rim of the circle can be styled, and will typically be colored red with a tint matching the skin.
@@ -27,9 +27,9 @@ The coloring for some symbols are somewhat heavy, and could be adjusted. All are
 
 To make it possible for even color blind people to use the interface, and also for those that has no clear understanding of what the coloring means, a string is used both for stating the link in fact goes to the Pickle page and the final state of the pickles. This dual-purpose might create a problem for translators.
 
-The string will express the overall state for the pickles, not the individual ones. Even if there are 100 “passed” results, if there are one “pending” the overall result will be enforced to “pending”. Likewise for a “failed” result. That means there will be no plural variable, as it is the overall state that is conveyed in the string.
+The string will express the overall state for the pickles, not the individual ones. Even if there are 100 “passed” results, if there are one “pending” the overall result will be forced to “pending”. A “failed” result will also be forced to “pending”. That means there will be no plural variable, as it is the overall state that is conveyed in the string.
 
-At present the form is very terse, and sounds a bit awkward. Before they are translated it should be decided how we want to express this. 
+At present the form is very terse, and sounds a bit awkward. It should be decided how we want to express this before they are translated.
 
 ```json
 {

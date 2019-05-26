@@ -32,9 +32,9 @@ end)
 
 **Code 1**: *Implicit subject.*
 
-This form is what we use most of the time, as it nicely avoids a few lines of template code. 
+This form is what we use most of the time, as it nicely avoids a few lines of template code.
 
-If we write out the code, with all extra statements, then it will be 
+If we write out the code, with all extra statements, then it will be (TODO)
 
 ```lua
 local lib = require 'Module:Hello World'

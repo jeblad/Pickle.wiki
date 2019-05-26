@@ -14,11 +14,11 @@ This pattern implies that `libA:create()` will create a new instance of the type
 
 To make virtual methods work properly the metamethod `__index()` is used instead of tables. This is just a plain redirect and is similar in all classes. It will also avoid problems otherwise created by memory loops in the lua environment.
 
-Redirection through methods like this is somewhat heavy and can probably be rewritten as table lookups if online testing is too sluggish.
+Redirection through methods like this is somewhat heavy and could be rewritten as a table lookup if online testing is too sluggish.
 
 ## Call style
 
-Some classes have a metamethod `__call()` that hides much of the instance creation process. The general idea is to minimize the burden for the reuser. [Strategies](https://en.wikipedia.org/wiki/Strategy_pattern) uses the call style to simplify access, so @{Renders} and @{Extractors} has `__call()` metamethods.
+Some classes have a metamethod `__call()` that hides much of the instance creation process. The general idea is to minimize the burden during reuse. [Strategies](https://en.wikipedia.org/wiki/Strategy_pattern) uses the call style to simplify access, so @{Renders} and @{Extractors} has `__call()` metamethods.
 
 Methods that rely on argument chaining, those that sink one argument before going after the next one, like @{Adapt} and @{Frame}, use `__call()` to implement the process. They sink one argument, return an object that has a call method, and calls that to sink yet another one.
 

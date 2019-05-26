@@ -1,4 +1,4 @@
-= Translatewiki =
+# Translatewiki
 
 This extension is translated at [Translatewiki](https://translatewiki.net/wiki/Special:Translate/mwgithub-pickle).
 
