@@ -10,7 +10,7 @@ In some cases it is only necessary that one of a few tests has a true state. Bec
 
 *NOTE*: It is not clear how the [logical connectives](https://en.wikipedia.org/wiki/Logical_connective) should be set for a logical disjunction of assertions, and if a full description (statement, declaration) of the graph is necessary.
 
-The @{Frame} class (`describe`, `context`, `it`) will put data on a @{Stack|stack} `subject`, with last frame on top. This will then be available to `expect` for inspection.
+The @{Frame} class (`describe`, `context`, `it`) will put data in a @{Bag|bag} `subject`, with last frame on top. This will then be available to `expect` for inspection.
 
 *NOTE*: This method of cross-referencing Adapt instances could be dropped in favor of simply accessing the `subject`, leaving `expect` for other out-of-order tests.
 
