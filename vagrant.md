@@ -51,13 +51,6 @@ exit
 vagrant reload
 ```
 
-Then log back in and do some cleanup
-
-```bash
-vagrant ssh
-sudo apt-get autoremove
-```
-
 ## Git update
 
 At this point you should do a `vagrant git-update` in the host directory, otherwise you will probably run into problems later. Then do a `vagrant reload` to make sure everything works.
@@ -117,6 +110,8 @@ sudo apt-get install unzip
 sudo luarocks install luacheck
 ```
 
+**TODO**: Probably be fixed in a few days. ([T224791](https://phabricator.wikimedia.org/T224791))
+
 Seems like these two must be global to work properly
 <!--
 ```bash
@@ -126,7 +121,7 @@ composer global require phpmd/phpmd
 -->
 
 ```bash
-sudo apt pdepend phpmd
+sudo apt install pdepend phpmd
 ```
 
 The previous gives old versions, but they sort of work.
@@ -169,11 +164,12 @@ If you run `grunt --force` at this point you should get failures involving *lual
 Linting with PHP_CodeSniffer require (skip?)
 
 ```bash
+sudo apt-get install php-pear
 sudo pear channel-update pear.php.net
 sudo pear install PHP_CodeSniffer
 ```
 
-*TODO*: Got a lot of undefined here.
+**TODO**: Got a lot of undefined here. Outdated repo? ([Bug #21218](https://pear.php.net/bugs/bug.php?id=21218))
 
 ### Host linting
 
@@ -319,7 +315,7 @@ Running the unit tests through composer makes the tests run at twice the speed.
 
 ### Role “scribunto”
 
-Until the `scribunto` role is fixed, this must be manually set to use `standalone` instead of `sandbox`
+Until the `scribunto` role is fixed, there are random critical errors during testing, the role must be manually set to use `standalone` instead of `sandbox`
 
 ```ruby
 # Class: role::scribunto
