@@ -12,17 +12,16 @@ All types of spies use the same basic principle, and is @{Spy|Spy} instances. A 
 
 ### Carp function
 
-The @{Pickle.carp|carp function} is a convenience function for creating a spy that warns when executed, and provides the arguments. A `carp` will comment the running test as a *todo*.
+The @{Pickle.carp|carp function} is a convenience function for creating a spy that warns when executed, and provides the arguments. Calling `carp` will comment the running test as a *todo*.
 
 ### Cluck function
 
-The @{Pickle.cluck|cluck function} is a convenience function for creating a spy that warns when executed, and provides the arguments and a backtrace. A `cluck` will comment the running test as a *todo*.
+The @{Pickle.cluck|cluck function} is a convenience function for creating a spy that warns when executed, and provides the arguments and a backtrace. Calling `cluck` will comment the running test as a *todo*.
 
 ### Croak function
 
-The @{Pickle.croak|croak function} is a convenience function for creating a spy that dies when executed, and provides the arguments.  A `croak` will comment the running test as a *todo*.
+The @{Pickle.croak|croak function} is a convenience function for creating a spy that dies when executed, and provides the arguments.  Calling `croak` will comment the running test as a *skip*.
 
 ### Confess function
 
-The @{Pickle.confess|confess function} is a convenience function for creating a spy that dies when executed, and provides the arguments and a backtrace. A `confess` will comment the running test as a *todo*.
-
+The @{Pickle.confess|confess function} is a convenience function for creating a spy that dies when executed, and provides the arguments and a backtrace. Calling `confess` will comment the running test as a *skip*.
