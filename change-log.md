@@ -26,9 +26,9 @@ The user is identified through its user id, so it can be renamed. It could be th
 
 ```json
 {
-	"config": {
-		"ObserverID": 3
-	}
+  "config": {
+    "ObserverID": 3
+  }
 }
 ```
 
