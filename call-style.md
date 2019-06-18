@@ -17,7 +17,7 @@ Unfortunately the [linter](https://en.wikipedia.org/wiki/Lint_(software)) does n
 
 ```lua
 local lib = require 'Module:Foo'
-return describe (lib) (function()
+return describe ( lib ) (function()
   expect -- something
 end)
 ```
@@ -27,7 +27,7 @@ or as a list of arguments to a common call
 ```lua
 local lib = require 'Module:Foo'
 return describe(lib, function()
-  expect :bar() :toBe("Baz")
+  expect :bar() :toBe( "Baz" )
 end)
 ```
 
