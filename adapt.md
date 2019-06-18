@@ -52,12 +52,12 @@ A call graph is used instead of direct execution due to two reasons; *out-of-ord
 
 ### <a id="pick">Pick</a>
 
-This is delayed actions to chose one of several returned values.
+This is delayed actions to chose one of several returned values. The delayed action will only return a single value.
 
 ### <a id="transform">Transform</a>
 
-This is delayed actions to somehow transform a value.
+This is delayed actions to somehow transform a value. The delayed action will return the same value, but somehow transformed.
 
 ### <a id="condition">Condition</a>
 
-This is delayed actions to compare the values.
+This is delayed actions to compare the values. The delayed action will return a boolean value.
