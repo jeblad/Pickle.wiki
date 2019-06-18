@@ -9,7 +9,7 @@ The extensions used during development
 * banana (?)
 * [Copy/paste detector](https://marketplace.visualstudio.com/items?itemName=paulhoughton.vscode-jscpd) `ext install paulhoughton.vscode-jscpd`
 * [CSSLint](https://marketplace.visualstudio.com/items?itemName=raymondcamden.CSSLint) `ext install raymondcamden.CSSLint`
-* [https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint] ESLint `ext install dbaeumer.vscode-eslint`
+* [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) ESLint `ext install dbaeumer.vscode-eslint`
 * [JSCS Linting](https://marketplace.visualstudio.com/items?itemName=ms-vscode.jscs) `ext install ms-vscode.jscs`
 * [Lua](https://marketplace.visualstudio.com/items?itemName=keyring.Lua) `ext install keyring.Lua`
 * [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint) `ext install DavidAnson.vscode-markdownlint`
