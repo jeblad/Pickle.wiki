@@ -15,7 +15,7 @@ It will then
 - figure out whether the page should be included or excluded,
 - find a strategy for invoking the page,
 - find a strategy for extracting the status, and
-- jsfgn (TODO)
+- *TODO*: Missing steps
 
 ### Include or exclude the page
 
@@ -65,7 +65,7 @@ The access point for the library is [Pickle.lua](https://github.com/jeblad/Pickl
 
 ### Frame
 
-The functions `describe`, `context`, and `it` are test harness at various levels ([Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua)), that is functions with closures holding references to frames. The functions can take a table as a subject, strings that contains data for examples, and a function acting as the test fixture.
+The functions `describe()`, `context()`, and `it()` are test harness at various levels ([Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua)), that is functions with closures holding references to frames. The functions can take a table as a subject, strings that contains data for examples, and a function acting as the test fixture.
 
 An alternate interpretation is that the function (the fixture) is a representation of the world, and within this world a table (the subject) should be a valid instance when it is instantiated with the example data. For now, we assume we are using [universal quantifier](https://en.wikipedia.org/wiki/universal_quantifier) (∀x) as a paradigm, all tests in a set of test cases must hold, so any interpretation that fails will trigger a return from the world. That is, we assume the test to be an approximation to a [tautology](https://en.wikipedia.org/wiki/Tautology_(logic)).
 
@@ -103,7 +103,7 @@ The results will be used during automated processing and will also be provided t
 
 ### Reports and renders
 
-Reports holds a trace of what goes on inside the fixtures, and the final outcome of each interpretation. The reports are rendered in a specific style, and can be one of *vivid*, *full*, or *compact*. Compact is sufficient for creation of the indicator, and does not include the trace. Full is used as default, and includes the trace. Vivid is for the console and is strictly speaking not valid TAP.
+Reports holds a trace of what goes on inside the fixtures, and the final outcome of each interpretation. The reports are rendered and can be styled as one of *vivid*, *full*, or *compact*. Compact is sufficient for creation of the indicator, and does not include the trace. Full is used as default, and includes the trace. Vivid is for the console and is strictly speaking not valid TAP.
 
 Reports and renders are not stable and will be changed.
 
@@ -113,4 +113,4 @@ The test results can be translated into other languages. To facilitate this the 
 
 Translations are only provided as a help for the end users, the non-programmers, so they can get a grasp on why something is failing. The translations are not ment as a tool for the programmers, and it is not ment to be used in the tests. In particular, the translations are not used for automated processing.
 
-*NOTE*: This is only rudimentary implemented.
+*TODO*: This is only rudimentary implemented.
