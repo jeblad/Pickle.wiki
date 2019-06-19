@@ -6,7 +6,7 @@ The initial concept is at [w:no:User:Jeblad/Module:BDD](https://no.wikipedia.org
 
 ## Import of module under test
 
-At present the module under test is imported by a `require`. This is not a good solution, it is like using a global var for the module. Instead, the modules should be injected into the tests. This imply that the test callbacks are held in an unevaluated state until the tested module is injected.
+At present the module under test is imported by `require()`. This is not a good solution, it is like using a global var for the module. Instead, the modules should be injected into the tests. This imply that the test callbacks are held in an unevaluated state until the tested module is injected.
 
 Present call is like this at the top of the pickle page `Module:Foo` (This is according to [w:no:User:Jeblad/Module:BDD/dok](https://no.wikipedia.org/wiki/User:Jeblad/Module:BDD/dok))
 
@@ -50,7 +50,7 @@ If the `__call()` is without arguments then the base page will be found and used
 
 ## Regression testing
 
-In the code for proof of concept `require` was used to load the module under test. Because of that there was [regression testing](https://en.wikipedia.org/wiki/Regression_testing) in place. If the code is changed to use dependency injection the reevaluation after changes must be done in some other way, possibly by the `{{#pickle}}` parser function.
+In the code for proof of concept `require()` was used to load the module under test, and because of that there was [regression testing](https://en.wikipedia.org/wiki/Regression_testing) in place. If the code is changed to use dependency injection the reevaluation after changes must be done in some other way, possibly by the `{{#pickle}}` parser function.
 
 ## Interactive runs
 
@@ -126,7 +126,7 @@ or it might be in explicitly given languages
 describe({en="this is a summary", no="dette er et sammendrag"}, function() end)
 ```
 
-An indexed string in the array  that isn't a valid tag is assumed to be a summary in the wikis own content language.
+An indexed string in the array that isn't a valid tag is assumed to be a summary in the wikis own content language.
 
 ## Tags
 
@@ -143,7 +143,7 @@ describe("a nested block #foo", function()
       -- more tests go here
     end)
   end)
-  -- more tests pertaining to the top level
+  -- more tests pertaining to the top-level
 end)
 ```
 
