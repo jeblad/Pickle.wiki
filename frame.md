@@ -1,10 +1,12 @@
 # Frame
 
-All of *describe*, *context*, and *it*, are frames that encapsulates sets of tests and other frames. If the code evaluates without an error, or the error is listed as an expected error, then the report will have a line for the frame that has an initial “ok”. If something fails it will read “not ok” and all reports will possibly be exposed. There will also be a description of the failing frame, which typically will include its type and description.
+All *world*, *describe*, *context*, and *it*, are frames that encapsulates sets of tests and other frames. If the code evaluates without an error, or the error is listed as an expected error, then the report will have a line for the frame that has an initial “ok”. If something fails it will read “not ok” and all reports will possibly be exposed. There will also be a description of the failing frame, which typically will include its type and description.
+
+The call *world* should only be used if several modules are tested at once in a superworld, and likewise the call *context* should only be used for adding context.
 
 The *description* will if necessary call `require` with the testee as argument. This will then become the top of the subject stack. The *context* and *it* will not set subject.
 
-The *description* will set a temporal value as the return value from the tester. This value is not used if the tester makes a normal return value. The *context* and *it* will not set the temporal value.
+Call to *description* will set a temporal value as the return value from the tester. This value is not used if the tester makes a normal return value. The *context* and *it* will not set the temporal value.
 
 Because a thrown error is sufficient to create a report from the frame itself it is possible to use `assert` for simple testing.
 
