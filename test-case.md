@@ -1,4 +1,4 @@
-# Frame
+# Test Case
 
 All *top*, *describe*, *context*, and *it*, are test cases that encapsulates sets of tests and other test casess. If the code evaluates without an error, or the error is listed as an expected error, then the report will have a line for the test case that has an initial “ok”. If something fails it will read “not ok” and all reports will possibly be exposed. There will also be a description of the failing test case, which typically will include its type and description.
 
