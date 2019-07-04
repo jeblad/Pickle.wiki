@@ -20,6 +20,6 @@ Redirection through methods like this is somewhat heavy and could be rewritten a
 
 Some classes have a metamethod `__call()` that hides much of the instance creation process. The general idea is to minimize the burden during reuse. [Strategies](https://en.wikipedia.org/wiki/Strategy_pattern) uses the call style to simplify access, so @{Renders} and @{Extractors} has `__call()` metamethods.
 
-Methods that rely on argument chaining, those that sink one argument before going after the next one, like @{Adapt} and @{Frame}, use `__call()` to implement the process. They sink one argument, return an object that has a call method, and calls that to sink yet another one.
+Methods that rely on argument chaining, those that sink one argument before going after the next one, like @{Adapt} and @{Case}, use `__call()` to implement the process. They sink one argument, return an object that has a call method, and calls that to sink yet another one.
 
 In addition to these classes, a few others has such methods such as @{Counter}.
