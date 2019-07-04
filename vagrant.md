@@ -254,7 +254,7 @@ Page indicators and tracking categories should now be set, and logging events ge
 
 ### Verification of development
 
-The development starts to come together, and it is possible to verify the code through the development console. In the present version the library is bootstrapped through a side effect of accessing `describe()`, which also double as the outer frame (or example) in a *spec*. The “loading” is requiring a number of libs, registering some functions to access those libraries, and then doing the usual function associated with *describe*. The resulting model can be observed in the lua console.
+The development starts to come together, and it is possible to verify the code through the development console. In the present version the library is bootstrapped through a side effect of accessing `describe()`, which also double as the outer test case (or example) in a *spec*. The “loading” is requiring a number of libs, registering some functions to access those libraries, and then doing the usual function associated with *describe*. The resulting model can be observed in the lua console.
 
 ```lua
 = mw.dumpObject( p )         -- this is a table

@@ -71,11 +71,11 @@ An alternate interpretation is that the function (the fixture) is a representati
 
 Later on it might be interesting to add testing with [existential quantification](https://en.wikipedia.org/wiki/existential_quantification) (∃x), that is *some* test in a set of test cases must hold.
 
-When `describe` returns, it will return the unevaluated outer frame. It must be explicitly evaluated by calling `eval`. By using access functions it can be further manipulated, in particular reports according to the [Test Anything Protocol](https://en.wikipedia.org/wiki/Test_Anything_Protocol) can be made. That report is used as the rendered result that is shown by the indicators and so forth. It can also be prodded by clicking the run button in the test console.
+When `describe` returns, it will return the unevaluated outer test case. It must be explicitly evaluated by calling `eval`. By using access functions it can be further manipulated, in particular reports according to the [Test Anything Protocol](https://en.wikipedia.org/wiki/Test_Anything_Protocol) can be made. That report is used as the rendered result that is shown by the indicators and so forth. It can also be prodded by clicking the run button in the test console.
 
 ### Extractor
 
-An *extractor* is a mechanism to get the actual arguments out of the strings that are used as examples to a frame. There are several types of extractors for various types of arguments([extractor](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/extractor/)). The collection of all arguments for a single example is then provided for the fixture.
+An *extractor* is a mechanism to get the actual arguments out of the strings that are used as examples to a test case. There are several types of extractors for various types of arguments([extractor](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/extractor/)). The collection of all arguments for a single example is then provided for the fixture.
 
 *NOTE*: The remaining string from the example is collected as a key for identifying a translator, and also for reuse if a translator is missing.
 

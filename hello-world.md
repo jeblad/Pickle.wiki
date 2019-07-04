@@ -50,7 +50,7 @@ return result()
 
 ## Explicit subject
 
-Sometimes we can't use the implicit form, usually because the subject isn't properly identified. This could happen if the subject must be built before it can be tested. In this case we must do an explicit transfer of test subjects, and that is usually done by a call inside a `subject` function. This function should return an instance of something that has or can be given a metatable. The `subject` is tucked away on a stack, and the top value reused whenever a frame (the `description` is a frame) lacks a subject.
+Sometimes we can't use the implicit form, usually because the subject isn't properly identified. This could happen if the subject must be built before it can be tested. In this case we must do an explicit transfer of test subjects, and that is usually done by a call inside a `subject` function. This function should return an instance of something that has or can be given a metatable. The `subject` is tucked away on a stack, and the top value reused whenever a test case (the `description` is a test case) lacks a subject.
 
 This gives a form as the following
 
