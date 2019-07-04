@@ -8,7 +8,7 @@ It will also create way better error messages than the usual assert-style testin
 
 ## Core idea
 
-There are three access functions; `subject()`, `expect()`, and `reports()`. They all act as accessors to several internal structures, but in particular the first two acts as accessors to a [Adapt.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua) object. The first two also has their own stacks for storing objects assigned to them. That makes it possible to keep subjects and expectations for later testing, and especially to set up partial fixtures for repeated testing.
+There are three access functions; `subject()`, `expect()`, and `reports()`. They all act as accessors to several internal structures, but in particular the first two acts as accessors to a [Adapt.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/Adapt.lua) object. The first two also has their own stacks for storing objects assigned to them. That makes it possible to keep subjects and expectations for later testing, and especially to set up partial fixtures for repeated testing.
 
 The call `expect()` is implemented as a variation of *Adapt*, where the variation allows calling this with any argument. This variation defines a test value given as an explicit argument, and run conditions against this value. We may say this is the closest we have to a plain assertion.
 

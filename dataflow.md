@@ -61,11 +61,11 @@ Initially some configuration needs to be passed from [extension.json](https://gi
 
 ### Pickle
 
-The access point for the library is [Pickle.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/non-pure/Pickle.lua). This bootstraps the full harness through the call `describe`. After the call the [engine](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine) is available, and other parts will be included as necessary. In particular [Adapt.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua), [Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua), and [Spy.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Spy.lua) will be bootstrapped. Before the initial process is done, no reports will be available.
+The access point for the library is [Pickle.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/non-pure/Pickle.lua). This bootstraps the full harness through the call `describe`. After the call the [engine](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine) is available, and other parts will be included as necessary. In particular [Adapt.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/Adapt.lua), [Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/Frame.lua), and [Spy.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/Spy.lua) will be bootstrapped. Before the initial process is done, no reports will be available.
 
 ### Frame
 
-The functions `describe()`, `context()`, and `it()` are test harness at various levels ([Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Frame.lua)), that is functions with closures holding references to frames. The functions can take a table as a subject, strings that contains data for examples, and a function acting as the test fixture.
+The functions `describe()`, `context()`, and `it()` are test harness at various levels ([Frame.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/Frame.lua)), that is functions with closures holding references to frames. The functions can take a table as a subject, strings that contains data for examples, and a function acting as the test fixture.
 
 An alternate interpretation is that the function (the fixture) is a representation of the world, and within this world a table (the subject) should be a valid instance when it is instantiated with the example data. For now, we assume we are using [universal quantifier](https://en.wikipedia.org/wiki/universal_quantifier) (∀x) as a paradigm, all tests in a set of test cases must hold, so any interpretation that fails will trigger a return from the world. That is, we assume the test to be an approximation to a [tautology](https://en.wikipedia.org/wiki/Tautology_(logic)).
 
@@ -75,13 +75,13 @@ When `describe` returns, it will return the unevaluated outer test case. It must
 
 ### Extractor
 
-An *extractor* is a mechanism to get the actual arguments out of the strings that are used as examples to a test case. There are several types of extractors for various types of arguments([extractor](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/extractor/)). The collection of all arguments for a single example is then provided for the fixture.
+An *extractor* is a mechanism to get the actual arguments out of the strings that are used as examples to a test case. There are several types of extractors for various types of arguments([extractor](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/)). The collection of all arguments for a single example is then provided for the fixture.
 
 *NOTE*: The remaining string from the example is collected as a key for identifying a translator, and also for reuse if a translator is missing.
 
 ### Adapt
 
-The functions `subject` and `expect` are assertions that tests conditions in different directions ([Adapt.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Adapt.lua)), that is functions with closures holding references to adaptations. Each of them adjust the implicit or explicit argument, and then compare it to the other party. They are similar, but `describe` assume a table to be a subject, and thus push it on a stack of subjects. This makes `subject` the access point for the test *subject*, and `expect` the access point for the test *expectation*.
+The functions `subject` and `expect` are assertions that tests conditions in different directions ([Adapt.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/Adapt.lua)), that is functions with closures holding references to adaptations. Each of them adjust the implicit or explicit argument, and then compare it to the other party. They are similar, but `describe` assume a table to be a subject, and thus push it on a stack of subjects. This makes `subject` the access point for the test *subject*, and `expect` the access point for the test *expectation*.
 
 An alternate interpretation is that this forms conditions that should be valid and true for the instance within the world. If it is not valid and true, then we have found a contradicting example and the instance can not be part of the given world.
 
@@ -89,7 +89,7 @@ Tests depending on [existential quantification](https://en.wikipedia.org/wiki/ex
 
 ### Spy
 
-Usually code will be tested with as little additional code as possible, but sometimes it is necessary to check what is going on inside the code. For this we can use spies like `carp`, `cluck`, `croak`, and `confess`. A spy will do something unconditionally, and it is also a function closure that carry reference to the replaced function ([Spy.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/engine/Spy.lua)).
+Usually code will be tested with as little additional code as possible, but sometimes it is necessary to check what is going on inside the code. For this we can use spies like `carp`, `cluck`, `croak`, and `confess`. A spy will do something unconditionally, and it is also a function closure that carry reference to the replaced function ([Spy.lua](https://github.com/jeblad/Pickle/blob/master/includes/LuaLibrary/lua/pure/picklelib/Spy.lua)).
 
 *NOTE*: Spies should not be called in the tested code, only as part of the test fixture.
 
